@@ -463,12 +463,12 @@ function start(THREE) {
     glow.position.set(0, 0.05, -2.4);
     scene.add(glow);
 
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.0075, 8, 200), brassMat());
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.0075, 8, 200), brassMat());
     ring.position.set(0, 0.05, -1.1);
     ring.rotation.set(0.3, -0.2, 0.05);
     scene.add(ring);
 
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.14, 0.005, 8, 180), brassMat());
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.005, 8, 180), brassMat());
     ring2.position.set(0, 0.02, -1.4);
     ring2.rotation.set(0.42, 0.25, -0.08);
     scene.add(ring2);
@@ -481,21 +481,17 @@ function start(THREE) {
       { o: oudChip(), y: 0.06, r: 1.52, sp: 0.36 },
       { o: muskPearls(0.95), y: -0.74, r: 1.36, sp: -0.55 }
     ];
+    const K = small ? 1 : 1.16;
     const FIXED = [
-      [-1.06, 0.56],
-      [1.08, 0.3],
-      [-0.98, -0.6],
-      [1.02, -0.62]
+      [-1.02 * K, 0.6],
+      [1.05 * K, 0.26],
+      [-0.96 * K, -0.6],
+      [1.0 * K, -0.64]
     ];
     items.forEach((it, i) => {
-      if (small) {
-        it.o.position.set(FIXED[i][0], FIXED[i][1], -0.15);
-        it.fx = FIXED[i][0];
-        it.fy = FIXED[i][1];
-      } else {
-        const a = (i / items.length) * Math.PI * 2;
-        it.o.position.set(Math.cos(a) * it.r, it.y, Math.sin(a) * it.r);
-      }
+      it.o.position.set(FIXED[i][0], FIXED[i][1], -0.12);
+      it.fx = FIXED[i][0];
+      it.fy = FIXED[i][1];
       orbit.add(it.o);
     });
 
@@ -522,16 +518,11 @@ function start(THREE) {
         bottle.rotation.x = Math.sin(t * 0.4) * 0.02 + pointer.y * 0.05;
         bottle.rotation.z = Math.sin(t * 0.28) * 0.012;
         bottle.position.y = -0.06 + Math.sin(t * 0.72) * 0.028;
-        orbit.rotation.y = small ? 0 : t * 0.19 + p * 0.5;
+        orbit.rotation.y = 0;
         items.forEach((it, i) => {
-          if (small) {
-            it.o.rotation.y = t * it.sp * 1.4;
-            it.o.position.x = it.fx + Math.sin(t * 0.5 + i) * 0.03;
-            it.o.position.y = it.fy + Math.sin(t * 0.62 + i * 1.7) * 0.04;
-          } else {
-            it.o.rotation.y = -orbit.rotation.y + t * it.sp * 1.6;
-            it.o.position.y = it.y + Math.sin(t * 0.6 + i * 1.7) * 0.045;
-          }
+          it.o.rotation.y = t * it.sp * 1.5;
+          it.o.position.x = it.fx + Math.sin(t * 0.5 + i) * 0.03;
+          it.o.position.y = it.fy + Math.sin(t * 0.62 + i * 1.7) * 0.045;
         });
         ring.rotation.z = 0.05 + Math.sin(t * 0.22) * 0.05;
         ring2.rotation.z = -0.08 + Math.cos(t * 0.19) * 0.05;
