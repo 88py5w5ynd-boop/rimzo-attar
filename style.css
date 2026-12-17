@@ -168,7 +168,7 @@ ol,ul,dl{margin:0;padding:0;list-style:none}
 .ing .qty{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
 /* ---------- layers ---------- */
-.layers{position:relative;height:220svh;background:linear-gradient(180deg,rgba(247,243,234,0) 0%,rgba(247,243,234,.9) 18%,rgba(247,243,234,.9) 82%,rgba(247,243,234,0) 100%)}
+.layers{position:relative;height:220svh}
 .layers-stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .layers-inner{
   height:100%;max-width:1280px;margin:0 auto;padding:clamp(64px,10vh,110px) var(--pad) clamp(20px,4vh,48px);
@@ -244,8 +244,8 @@ ol,ul,dl{margin:0;padding:0;list-style:none}
     padding:clamp(56px,8vh,84px) var(--pad) clamp(14px,3vh,26px);
   }
   .layers-head{grid-area:1/1}
-  .layers-canvas{grid-area:2/2;min-height:0}
-  .layer-notes{grid-area:3/3;justify-content:flex-end}
+  .layers-canvas{grid-area:2/1;min-height:0}
+  .layer-notes{grid-area:3/1;justify-content:flex-end}
   .layer-notes article{padding-block:8px}
   .layer-notes h3{font-size:1rem}
   .layer-notes p{font-size:.78rem}
@@ -271,3 +271,37 @@ ol,ul,dl{margin:0;padding:0;list-style:none}
   html{scroll-behavior:auto}
   .ticker-track{animation:none}
 }
+
+/* ---------- v3 · لوحة WebGL واحدة ---------- */
+.gl-all{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+.no-gl .gl-all{display:none}
+.hero-copy,.wrap,.layers-inner,.ticker-track,.foot-inner{position:relative;z-index:2}
+.hero-stage,.hero-specs,.recipe-stage,.order-stage,.layers-canvas,.shelf-head,.products{z-index:2}
+.recipe-stage{position:relative;z-index:2;height:clamp(300px,40vh,460px);margin-top:clamp(20px,3vh,34px)}
+.order-stage{position:relative;z-index:2;height:clamp(300px,44vh,480px)}
+.order-stage .fallback{inset-block-end:0}
+.ing li{transition:opacity .4s ease}
+.ing li{opacity:.52}
+.ing li.is-active{opacity:1}
+@media (max-width:900px){
+  .recipe-stage{height:clamp(240px,32vh,340px);margin-top:6px}
+  .order-stage{height:clamp(260px,34vh,360px)}
+}
+
+/* ---------- v3 · تخطيط الوصفة ---------- */
+.recipe-head{grid-area:1/1}
+.recipe-stage{grid-area:2/1}
+.ing{grid-area:1/2/3/3;align-self:start}
+@media (max-width:900px){
+  .recipe-head,.recipe-stage,.ing{grid-area:auto}
+}
+.order-stage{height:clamp(340px,50vh,520px)}
+@media (max-width:900px){ .order-stage{height:clamp(300px,38vh,400px)} }
+
+/* sticky sections paint above the fixed canvas so their text stays on top */
+.layers-stage,.shelf-stage{z-index:2}
+/* قبل أول رندر: اعرض الرسم البديل بدل فراغ */
+.booting .gl-all{opacity:0}
+.booting .fallback{display:grid}
+.booting .fallback svg{height:min(100%,340px);width:auto;opacity:.9}
+.gl-all{transition:opacity .5s ease}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,6 +16,8 @@
 <body>
 
 <div class="grain" aria-hidden="true"></div>
+
+<canvas id="gl-all" class="gl-all" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <a class="brand" href="#top">
@@ -44,7 +46,6 @@
     </div>
 
     <div class="hero-stage">
-      <canvas class="gl" id="gl-hero" aria-hidden="true"></canvas>
       <div class="fallback" aria-hidden="true">
         <svg viewBox="0 0 200 320" role="presentation">
           <defs>
@@ -93,6 +94,20 @@
         <p class="body">كل زجاجة بتتخلط بالترتيب اللي تحت ده وبالجرام. لو الترتيب اتغيّر، الريحة بتتغيّر معاه، وبنرمي الدفعة كلها بدل ما نبيعها.</p>
         <p class="stamp">الدفعة ٤٢ <span class="sep">·</span> ديسمبر ٢٠٢٦ <span class="sep">·</span> فاضل ١٧ زجاجة</p>
       </div>
+      <div class="recipe-stage">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 220 300" role="presentation">
+            <defs>
+              <linearGradient id="fbBeaker" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#c9c0ac" stop-opacity=".7"/></linearGradient>
+              <linearGradient id="fbLiquid2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8853a"/><stop offset="1" stop-color="#7d4413"/></linearGradient>
+            </defs>
+            <ellipse cx="110" cy="286" rx="70" ry="10" fill="#a5713a" opacity=".5"/>
+            <rect x="52" y="30" width="116" height="240" rx="10" fill="url(#fbBeaker)" stroke="#b9ae98"/>
+            <rect x="58" y="150" width="104" height="114" rx="8" fill="url(#fbLiquid2)" opacity=".92"/>
+            <g stroke="#a5713a" stroke-width="2" opacity=".6"><line x1="52" y1="210" x2="80" y2="210"/><line x1="52" y1="150" x2="80" y2="150"/><line x1="52" y1="90" x2="80" y2="90"/></g>
+          </svg>
+        </div>
+      </div>
       <ol class="ing">
         <li>
           <span class="idx">01</span>
@@ -126,7 +141,6 @@
           <h2 class="h2">تلات طبقات،<br>كل واحدة بوقتها.</h2>
         </div>
         <div class="layers-canvas">
-          <canvas class="gl" id="gl-layers" aria-hidden="true"></canvas>
           <div class="fallback">
             <svg viewBox="0 0 240 300" role="presentation">
               <defs>
@@ -152,7 +166,6 @@
 
   <section class="shelf" id="shelf">
     <div class="shelf-stage">
-      <canvas class="gl" id="gl-shelf" aria-hidden="true"></canvas>
       <div class="fallback" aria-hidden="true">
         <svg viewBox="0 0 480 300" role="presentation">
           <defs>
@@ -200,6 +213,19 @@
         <h2 class="h2 light">ابعت اسم العطر<br>على واتساب.</h2>
         <p class="body light">بنرد في نفس اليوم من ١١ الصبح لـ ٨ بالليل. لو الزجاجة اللي عايزها خلصت، بنقولك قبل ما تحوّل أي حاجة.</p>
         <a class="btn btn-paper" id="wa-main" href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب <span class="num" dir="ltr">0100 0000 0000</span></a>
+      </div>
+      <div class="order-stage" aria-hidden="true">
+        <div class="fallback">
+          <svg viewBox="0 0 200 300" role="presentation">
+            <defs>
+              <linearGradient id="fbGlassD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#d9bb84" stop-opacity=".12"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="282" rx="66" ry="9" fill="#000" opacity=".45"/>
+            <rect x="52" y="112" width="96" height="166" rx="14" fill="url(#fbGlassD)" stroke="#d9bb84" stroke-opacity=".55"/>
+            <rect x="62" y="188" width="76" height="82" rx="8" fill="#8f4a0c" opacity=".85"/>
+            <rect x="80" y="74" width="40" height="30" rx="4" fill="#d9bb84" opacity=".55"/>
+          </svg>
+        </div>
       </div>
       <dl class="facts">
         <div><dt>الدكانة</dt><dd>شارع النبي دانيال، العطارين، الإسكندرية</dd></div>
