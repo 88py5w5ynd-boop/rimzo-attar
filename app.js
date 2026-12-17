@@ -72,11 +72,7 @@ function build(THREE) {
     c.width = 32;
     c.height = 256;
     const g = c.getContext('2d');
-    const grd = g.createLinearGradient(0, 0, 0, 256);
-    grd.addColorStop(0, '#f3eee2');
-    grd.addColorStop(0.5, '#efe9dc');
-    grd.addColorStop(1, '#eae3d3');
-    g.fillStyle = grd;
+    g.fillStyle = '#efe9dc';
     g.fillRect(0, 0, 32, 256);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -258,7 +254,7 @@ function build(THREE) {
 
   function makeBottle(o) {
     const opt = Object.assign(
-      { w: 1.0, h: 1.32, r: 0.2, depth: 0.46, bevel: 0.055, capColor: 0x2c3626, liquid: 0x9c5a12, label: true, labelLines: ['EAU DE PARFUM', '٥٠ مل'], light: false },
+      { w: 1.0, h: 1.32, r: 0.2, depth: 0.46, bevel: 0.055, capColor: 0x2c3626, liquid: 0x8f4a0c, label: true, labelLines: ['EAU DE PARFUM', '٥٠ مل'], light: false },
       o
     );
     const grp = new THREE.Group();
@@ -331,25 +327,24 @@ function build(THREE) {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.8 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = opts.exposure || 0.92;
+    renderer.toneMapping = THREE.NoToneMapping;
 
     const scene = new THREE.Scene();
     scene.background = bgTexture();
-    scene.fog = new THREE.Fog(0xf7f2e7, 3.2, 13);
+    scene.fog = new THREE.Fog(0xefe9dc, 3.4, 13);
     scene.environment = envTexture(renderer);
 
     const camera = new THREE.PerspectiveCamera(opts.fov || 30, 1, 0.1, 80);
     camera.position.set(0, 0, 5);
 
-    const key = new THREE.DirectionalLight(0xfff4e2, 1.35);
+    const key = new THREE.DirectionalLight(0xfff4e2, 1.05);
     key.position.set(2.6, 3.6, 3.2);
-    const fill = new THREE.DirectionalLight(0xdfe8f4, 0.35);
+    const fill = new THREE.DirectionalLight(0xdfe8f4, 0.28);
     fill.position.set(-3.2, 1.1, 2.4);
-    const rim = new THREE.DirectionalLight(0xffcf96, 0.85);
+    const rim = new THREE.DirectionalLight(0xffcf96, 0.6);
     rim.position.set(-1.4, 2.2, -3.6);
     scene.add(key, fill, rim);
-    scene.add(new THREE.AmbientLight(0xfff6e8, 0.08));
+    scene.add(new THREE.AmbientLight(0xfff6e8, 0.06));
 
     const stage = {
       canvas,
@@ -402,7 +397,7 @@ function build(THREE) {
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(400, 400),
-      new THREE.MeshStandardMaterial({ color: 0xe6ddc9, roughness: 0.95, metalness: 0 })
+      new THREE.MeshBasicMaterial({ color: 0xe8e0cd })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.74;
@@ -413,10 +408,10 @@ function build(THREE) {
     scene.add(hero);
 
     const floats = [];
-    const f1 = makeBottle({ w: 0.62, h: 0.82, depth: 0.34, r: 0.16, bevel: 0.04, liquid: 0xb5741f, capColor: 0x1f2519, label: false, light: true });
+    const f1 = makeBottle({ w: 0.62, h: 0.82, depth: 0.34, r: 0.16, bevel: 0.04, liquid: 0xa85a12, capColor: 0x1f2519, label: false, light: true });
     f1.position.set(-1.3, 0.66, -2.5);
     f1.scale.setScalar(0.9);
-    const f2 = makeBottle({ w: 0.5, h: 0.72, depth: 0.3, r: 0.14, bevel: 0.035, liquid: 0xc98f3a, capColor: 0x3b2a1a, label: false, light: true });
+    const f2 = makeBottle({ w: 0.5, h: 0.72, depth: 0.3, r: 0.14, bevel: 0.035, liquid: 0xc07a22, capColor: 0x3b2a1a, label: false, light: true });
     f2.position.set(1.34, -0.44, -2.7);
     scene.add(f1, f2);
     floats.push(f1, f2);
@@ -485,7 +480,7 @@ function build(THREE) {
 
     const lfloor = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
-      new THREE.MeshStandardMaterial({ color: 0xe0d7c2, roughness: 0.95 })
+      new THREE.MeshBasicMaterial({ color: 0xe8e0cd })
     );
     lfloor.rotation.x = -Math.PI / 2;
     lfloor.position.y = -0.48;
@@ -602,9 +597,9 @@ function build(THREE) {
     scene.add(lip);
 
     const specs = [
-      { x: -1.35, w: 0.92, h: 1.18, depth: 0.44, liquid: 0x8d4a12, capColor: 0x2c3626, label: true, lines: ['EAU DE PARFUM', '٥٠ مل'] },
-      { x: 0.05, w: 1.04, h: 1.34, depth: 0.5, liquid: 0xb5741f, capColor: 0x1f2519, label: true, lines: ['EAU DE PARFUM', '٥٠ مل'] },
-      { x: 1.35, w: 0.84, h: 1.02, depth: 0.4, liquid: 0xc98f3a, capColor: 0x3b2a1a, label: true, lines: ['EAU DE PARFUM', '٣٠ مل'] }
+      { x: -1.35, w: 0.92, h: 1.18, depth: 0.44, liquid: 0x7f3f08, capColor: 0x2c3626, label: true, lines: ['EAU DE PARFUM', '٥٠ مل'] },
+      { x: 0.05, w: 1.04, h: 1.34, depth: 0.5, liquid: 0xa85a12, capColor: 0x1f2519, label: true, lines: ['EAU DE PARFUM', '٥٠ مل'] },
+      { x: 1.35, w: 0.84, h: 1.02, depth: 0.4, liquid: 0xc07a22, capColor: 0x3b2a1a, label: true, lines: ['EAU DE PARFUM', '٣٠ مل'] }
     ];
     const bottles = specs.map((s) => {
       const b = makeBottle({ w: s.w, h: s.h, depth: s.depth, r: s.w * 0.2, liquid: s.liquid, capColor: s.capColor, label: s.label, labelLines: s.lines });
