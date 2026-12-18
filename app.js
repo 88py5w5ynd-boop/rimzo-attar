@@ -590,6 +590,8 @@ function frameBody() {
 
   halo.material.opacity = 0.24 + Math.sin(t * 0.5) * 0.05;
 
+  window.__dbg = { p: Math.round(progress * 1000) / 1000, band: bands.map(function (b) { return Math.round(b * 100) / 100; }), cam: camPos.toArray().map(function (v) { return Math.round(v * 100) / 100; }), fov: Math.round(camera.fov * 10) / 10, small: small, w: W, h: H };
+
   renderer.render(scene, camera);
 
   if (firstFrame) {
