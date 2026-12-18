@@ -1,7 +1,7 @@
 /* عطّار — Service Worker
    بيخلي الصفحة والـ3D والخطوط تشتغل من غير نت.
    لو غيّرت أي ملف في الموقع، زوّد رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
-const VERSION = 'attar-v1';
+const VERSION = 'attar-v2';
 const SHELL = './';
 const FALLBACK = 'offline.html';
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="booting">
+<html lang="ar" dir="rtl" class="booting" data-cta="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,6 +54,11 @@
 <link rel="preload" href="fonts/IBMPlexSansArabic-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script>
+/* اتجاه زر «اطلب» — ?cta=a|b|c  (الافتراضي في data-cta فوق) */
+try{var m=/[?&]cta=([abc])\b/.exec(location.search);if(m)document.documentElement.dataset.cta=m[1];}catch(e){}
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,7 +106,7 @@
     <a href="#layers">الطبقات</a>
     <a href="#shelf">الرف</a>
   </nav>
-  <a class="btn btn-ink btn-sm" href="#order">اطلب</a>
+  <a class="btn btn-sm cta" href="#order">اطلب</a>
 </header>
 
 <main id="top">
@@ -114,8 +119,8 @@
         <h1 class="display">ريحة بتفضل<br>في الأوضة<br><em>بعد ما تمشي</em></h1>
         <p class="body">بنخلط على البارد، في دفعات صغيرة، على رف واحد في شارع النبي دانيال. مفيش مصنع، ومفيش مخزون كبير، ومفيش دفعتين بيطلعوا زي بعض.</p>
         <div class="actions">
-          <a class="btn btn-ink" href="#shelf">شوف الرف</a>
-          <a class="btn btn-line" href="#order">اطلب على واتساب</a>
+          <a class="btn cta" href="#order">اطلب على واتساب</a>
+          <a class="btn btn-line" href="#shelf">شوف الرف</a>
         </div>
       </div>
 
@@ -264,19 +269,19 @@
             <span class="idx">١</span>
             <div class="row-body"><h3>ماء الورد والعود</h3><p>عطّار · ٥٠ مل</p></div>
             <div class="meta price">٨٥٠ <i>ج.م</i></div>
-            <a class="p-cta" href="#order" data-order="عطّار ٠١ — ماء الورد والعود ٥٠ مل" aria-label="اطلب عطّار ٠١، ماء الورد والعود، ٥٠ مل">اطلب</a>
+            <a class="p-cta cta" href="#order" data-order="عطّار ٠١ — ماء الورد والعود ٥٠ مل" aria-label="اطلب عطّار ٠١، ماء الورد والعود، ٥٠ مل">اطلب</a>
           </div>
           <div class="row p-row">
             <span class="idx">٢</span>
             <div class="row-body"><h3>برغموت ومسك أبيض</h3><p>عطّار · ٥٠ مل</p></div>
             <div class="meta price">٧٤٠ <i>ج.م</i></div>
-            <a class="p-cta" href="#order" data-order="عطّار ٠٢ — برغموت ومسك أبيض ٥٠ مل" aria-label="اطلب عطّار ٠٢، برغموت ومسك أبيض، ٥٠ مل">اطلب</a>
+            <a class="p-cta cta" href="#order" data-order="عطّار ٠٢ — برغموت ومسك أبيض ٥٠ مل" aria-label="اطلب عطّار ٠٢، برغموت ومسك أبيض، ٥٠ مل">اطلب</a>
           </div>
           <div class="row p-row">
             <span class="idx">٣</span>
             <div class="row-body"><h3>ياسمين وبنزوين</h3><p>عطّار · ٣٠ مل</p></div>
             <div class="meta price">٦٢٠ <i>ج.م</i></div>
-            <a class="p-cta" href="#order" data-order="عطّار ٠٣ — ياسمين وبنزوين ٣٠ مل" aria-label="اطلب عطّار ٠٣، ياسمين وبنزوين، ٣٠ مل">اطلب</a>
+            <a class="p-cta cta" href="#order" data-order="عطّار ٠٣ — ياسمين وبنزوين ٣٠ مل" aria-label="اطلب عطّار ٠٣، ياسمين وبنزوين، ٣٠ مل">اطلب</a>
           </div>
         </div>
         <p class="stamp">الأسعار شاملة الضريبة. التوصيل في إسكندرية ٤٨ ساعة، وباقي المحافظات ٣ أيام.</p>
@@ -309,7 +314,7 @@
         <h2 class="h2">ابعت اسم العطر<br>على واتساب.</h2>
         <p class="body">بنرد في نفس اليوم من ١١ الصبح لـ ٨ بالليل. لو الزجاجة اللي عايزها خلصت، بنقولك قبل ما تحوّل أي حاجة.</p>
         <div class="actions">
-          <a class="btn btn-paper" id="wa-main" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="اطلب على واتساب">واتساب <span class="num" dir="ltr" id="wa-num">0100 0000 0000</span></a>
+          <a class="btn cta" id="wa-main" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="اطلب على واتساب">واتساب <span class="num" dir="ltr" id="wa-num">0100 0000 0000</span></a>
         </div>
         <dl class="rows facts">
           <div class="row"><dt>الدكانة</dt><dd>شارع النبي دانيال، العطارين، الإسكندرية</dd></div>
