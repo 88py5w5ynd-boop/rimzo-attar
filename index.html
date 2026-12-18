@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="booting" data-cta="a">
+<html lang="ar" dir="rtl" class="booting" data-cta="a" data-v="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,9 +54,12 @@
 <link rel="preload" href="fonts/IBMPlexSansArabic-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
 <script>
 /* اتجاه زر «اطلب» — ?cta=a|b|c  (الافتراضي في data-cta فوق) */
 try{var m=/[?&]cta=([abc])\b/.exec(location.search);if(m)document.documentElement.dataset.cta=m[1];}catch(e){}
+/* اتجاه التصميم — ?v=a|b|c  (الافتراضي في data-v فوق) */
+try{var mv=/[?&]v=([abc])\b/.exec(location.search);if(mv)document.documentElement.dataset.v=mv[1];}catch(e){}
 </script>
 
 <script type="application/ld+json">

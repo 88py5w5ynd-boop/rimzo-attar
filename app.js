@@ -66,6 +66,12 @@ const hq = qs === 'low' ? false : !small;
 const PR = Math.min(window.devicePixelRatio || 1, small ? 1.6 : 2);
 const PAPER = 0xefe9dc;
 
+/* خلفية مشهد الـ3D — بتتغير مع اتجاه التصميم من CSS (--scene-bg) */
+const sceneBG = (name) => {
+  let v = '';
+  try { v = getComputedStyle(root).getPropertyValue(name || '--scene-bg').trim(); } catch (e) { v = ''; }
+  return v || '#efe9dc';
+};
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -80,10 +86,17 @@ function hasWebGL() {
 }
 
 /* نفس مقياس الرسم في كل سكشن: المشهد بيتظبط على مقاس الـstage */
+/* تكبير المشهد لكل اتجاه تصميم: --scene-zoom في CSS (الافتراضي 1) */
+const SCENE_ZOOM = (() => {
+  const z = parseFloat(getComputedStyle(root).getPropertyValue('--scene-zoom'));
+  return isFinite(z) && z > 0 ? z : 1;
+})();
+
 function fitDistance(camera, boxW, boxH, fill) {
   const t = Math.tan((camera.fov * Math.PI) / 360);
   const f = fill || 0.8;
-  return Math.max(boxH / 2 / (t * f), boxW / 2 / (t * camera.aspect * f));
+  const d = Math.max(boxH / 2 / (t * f), boxW / 2 / (t * camera.aspect * f));
+  return d / SCENE_ZOOM;
 }
 
 function sectionProgress(el) {
@@ -500,7 +513,7 @@ function start(THREE) {
   /* ================= HERO ================= */
   function heroScene(el) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(PAPER);
+    scene.background = new THREE.Color(sceneBG());
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
@@ -589,7 +602,7 @@ function start(THREE) {
   /* ================= RECIPE ================= */
   function recipeScene(el) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(PAPER);
+    scene.background = new THREE.Color(sceneBG());
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
@@ -725,7 +738,7 @@ function start(THREE) {
   /* ================= LAYERS ================= */
   function layersScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(PAPER);
+    scene.background = new THREE.Color(sceneBG());
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
@@ -817,7 +830,7 @@ function start(THREE) {
   /* ================= SHELF ================= */
   function shelfScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(PAPER);
+    scene.background = new THREE.Color(sceneBG());
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
@@ -902,7 +915,7 @@ function start(THREE) {
   /* ================= ORDER ================= */
   function orderScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1f2519);
+    scene.background = new THREE.Color(sceneBG('--scene-bg-dark'));
     scene.environment = ENV_DARK;
     scene.fog = new THREE.Fog(0x1f2519, 4.2, 11);
 

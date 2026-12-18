@@ -1,7 +1,7 @@
 /* عطّار — Service Worker
    بيخلي الصفحة والـ3D والخطوط تشتغل من غير نت.
    لو غيّرت أي ملف في الموقع، زوّد رقم VERSION عشان المتصفح ينزّل النسخة الجديدة. */
-const VERSION = 'attar-v2';
+const VERSION = 'attar-v3';
 const SHELL = './';
 const FALLBACK = 'offline.html';
 
@@ -10,6 +10,7 @@ const CORE = [
   'index.html',
   'offline.html',
   'style.css',
+  'design.css',
   'fonts.css',
   'app.js',
   'pwa.js',
@@ -21,6 +22,7 @@ const CORE = [
   'icons/icon-512.png',
   'icons/maskable-192.png',
   'icons/maskable-512.png',
+  'fonts/ReemKufi-arabic.woff2',
   'fonts/Amiri-arabic-400.woff2',
   'fonts/Amiri-arabic-700.woff2',
   'fonts/Amiri-latin-400.woff2',
