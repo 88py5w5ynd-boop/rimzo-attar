@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عطّار — مفيش نت</title>
+<meta name="theme-color" content="#efe9dc">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--paper:#efe9dc;--ink:#14120e;--muted:#6d6353;--brass:#a5713a;
+  --sans:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;--serif:'Amiri',serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+.box{max-width:420px}
+.mark{font-family:var(--serif);font-weight:700;font-size:3rem;line-height:1;margin:0}
+.rule{width:56px;height:1px;background:var(--brass);opacity:.6;margin:22px auto}
+h1{font-size:1.05rem;font-weight:600;margin:0 0 10px}
+p{font-size:.9rem;line-height:1.75;color:var(--muted);margin:0 0 22px}
+button{font:inherit;font-size:.9rem;font-weight:500;padding:.9rem 1.5rem;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);border-radius:2px;cursor:pointer}
+button:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div class="box">
+  <p class="mark">عطّار</p>
+  <div class="rule"></div>
+  <h1>مفيش نت دلوقتي</h1>
+  <p>الصفحة نفسها محفوظة على جهازك، بس أول فتحة محتاجة نت عشان تنزّل الصور والـ3D. رجّع النت وافتحها تاني.</p>
+  <button type="button" onclick="location.reload()">جرّب تاني</button>
+</div>
+</body>
+</html>

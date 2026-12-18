@@ -310,3 +310,54 @@ ol,ul,dl{margin:0;padding:0;list-style:none}
 /* الأزرار: حالة ضغط واضحة على الموبايل */
 .btn:active,.p-cta:active{transform:translateY(1px)}
 .btn,.p-cta{will-change:background-color,color,border-color}
+
+/* ============================================================
+   v6 · تطبيق الموبايل (PWA) — آمن-إيريا + شريط التثبيت
+   ============================================================ */
+/* الآيفون بيدّي جزء من الشاشة للنوتش والهوم-إنديكيتور */
+.topbar{
+  padding-block-start:calc(12px + env(safe-area-inset-top, 0px));
+  padding-inline:calc(var(--pad) + env(safe-area-inset-right, 0px)) calc(var(--pad) + env(safe-area-inset-left, 0px));
+}
+.foot{padding-block-end:calc(26px + env(safe-area-inset-bottom, 0px))}
+html.is-standalone .foot{padding-block-end:calc(30px + env(safe-area-inset-bottom, 0px))}
+
+.install{
+  position:fixed;z-index:60;
+  inset-inline:12px;
+  inset-block-end:calc(12px + env(safe-area-inset-bottom, 0px));
+  margin-inline:auto;max-width:430px;
+  display:flex;align-items:center;gap:12px;
+  padding:11px 12px;
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  box-shadow:0 22px 44px -30px rgba(20,18,14,.8),0 2px 8px -6px rgba(20,18,14,.35);
+  transform:translateY(calc(100% + 26px));
+  opacity:0;pointer-events:none;
+  transition:transform .42s cubic-bezier(.2,.7,.2,1),opacity .3s ease;
+}
+.install[hidden]{display:none}
+.install.is-in{transform:none;opacity:1;pointer-events:auto}
+.install-txt{margin:0;flex:1 1 auto;min-width:0;font-size:.76rem;line-height:1.65;color:var(--ink-soft)}
+.install-txt b{font-weight:600;color:var(--ink)}
+.install-btn{
+  flex:0 0 auto;font:inherit;font-size:.76rem;font-weight:600;line-height:1;
+  padding:.62rem .9rem;border:1px solid var(--ink);border-radius:2px;
+  background:var(--ink);color:var(--paper-2);cursor:pointer;white-space:nowrap;
+  transition:background .25s,color .25s;
+}
+.install-btn:hover{background:var(--olive)}
+.install-btn[hidden]{display:none}
+.install-x{
+  flex:0 0 auto;display:grid;place-items:center;
+  width:28px;height:28px;padding:0;border:0;border-radius:2px;
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:color .2s,background .2s;
+}
+.install-x:hover{color:var(--ink);background:rgba(20,18,14,.06)}
+.install :where(button):focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.install{transition:none}}
+@media (max-width:420px){
+  .install{gap:9px;padding:10px}
+  .install-txt{font-size:.72rem}
+}
