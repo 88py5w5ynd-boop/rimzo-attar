@@ -123,7 +123,7 @@ function labelTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#f1e7d3';
+  g.fillStyle = '#ece0c8';
   g.fillRect(0, 0, 512, 512);
   g.strokeStyle = 'rgba(150,104,52,.55)';
   g.lineWidth = 4;
@@ -218,7 +218,7 @@ function makeBottle(o) {
 
   if (opt.label) {
     const lm = new THREE.MeshStandardMaterial({ map: labelTexture(), roughness: 0.72, metalness: 0, envMapIntensity: 0.5 });
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(opt.w * 0.68, opt.w * 0.68), lm);
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(opt.w * 0.6, opt.w * 0.6), lm);
     label.position.set(0, -0.04, opt.depth / 2 + 0.006);
     grp.add(label);
     labels.push(label);
@@ -473,16 +473,23 @@ function camAt(p) {
     const band = Math.max(0.15, Math.min(0.62, lerp(b0, b1, t)));
     const subjW = lerp(SUBJ_W[i], SUBJ_W[i + 1], t);
     const aspect = W / H;
-    let visH = 2 * pos[2] * Math.tan((fov * Math.PI) / 360);
+    const halfTan = Math.tan((fov * Math.PI) / 360);
+    const sy = 0.12;
+    const dx = pos[0], dy = pos[1] - sy, dz = pos[2];
+    const d0 = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    const visH0 = 2 * d0 * halfTan;
     const needH = 2.05 / Math.max(0.2, band * 0.8);
     const needW = subjW / (0.9 * aspect);
-    const want = Math.max(visH, needH, needW);
-    if (want > visH) {
-      const k = want / visH;
-      pos[0] *= k; pos[1] *= k; pos[2] *= k;
-      visH = want;
-    }
-    look[1] = 0.12 - (1 - band) * (visH / 2) - visH * 0.02;
+    const want = Math.max(visH0, needH, needW);
+    const k = want / visH0;
+    pos[0] = dx * k;
+    pos[1] = sy + dy * k;
+    pos[2] = dz * k;
+    const d = d0 * k;
+    const delta = (1 - band) * d * halfTan;
+    look[0] = 0;
+    look[1] = sy - delta;
+    look[2] = 0;
   } else {
     look[0] += side;
   }
