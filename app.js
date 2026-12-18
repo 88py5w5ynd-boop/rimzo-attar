@@ -147,18 +147,18 @@ const brass = (rough) => new THREE.MeshStandardMaterial({
   color: 0xc08a52, metalness: 1, roughness: rough == null ? 0.24 : rough, envMapIntensity: 1.6
 });
 
-function glassMat(tint) {
+function glassMat(tint, trans) {
   return new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
     roughness: 0.03,
-    transmission: 1,
+    transmission: trans == null ? 1 : trans,
     thickness: 0.42,
     ior: 1.5,
     specularIntensity: 1,
     clearcoat: 1,
     clearcoatRoughness: 0.03,
-    envMapIntensity: 2.1,
+    envMapIntensity: 2.6,
     attenuationColor: new THREE.Color(tint),
     attenuationDistance: 2.2
   });
@@ -188,7 +188,7 @@ function roundedShape(w, h, r) {
 }
 
 function makeBottle(o) {
-  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0x6d3a0d, label: true, cheap: false, level: 0.55 }, o);
+  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0x7d4512, label: true, cheap: false, level: 0.55 }, o);
   const grp = new THREE.Group();
   const geo = new THREE.ExtrudeGeometry(roundedShape(opt.w, opt.h, opt.r), {
     depth: Math.max(0.06, opt.depth - opt.bevel * 2),
@@ -199,12 +199,12 @@ function makeBottle(o) {
   geo.computeVertexNormals();
   const hEff = opt.h + opt.bevel * 2;
 
-  grp.add(new THREE.Mesh(geo, opt.cheap ? glassCheap() : glassMat(0xf0dcc0)));
+  grp.add(new THREE.Mesh(geo, opt.cheap ? glassCheap() : glassMat(0xf0dcc0, opt.trans)));
 
   const liq = geo.clone().scale(0.92, opt.level, 0.86);
   liq.translate(0, -hEff * (1 - opt.level) * 0.5, 0);
   grp.add(new THREE.Mesh(liq, new THREE.MeshPhysicalMaterial({
-    color: opt.liquid, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04,
+    color: opt.liquid, roughness: 0.1, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04,
     envMapIntensity: 1.1, transmission: 0, thickness: 0.3, ior: 1.36
   })));
 
@@ -239,6 +239,11 @@ function makeBottle(o) {
   sh.scale.set(opt.w * 2.4, opt.w * 0.9, 1);
   sh.position.y = -hEff / 2 - 0.03;
   grp.add(sh);
+
+  const capSh = new THREE.Sprite(new THREE.SpriteMaterial({ map: SHADOW, transparent: true, depthWrite: false, opacity: 0.55 }));
+  capSh.scale.set(opt.w * 0.62, opt.w * 0.26, 1);
+  capSh.position.set(0, hEff / 2 + 0.13, 0.02);
+  grp.add(capSh);
 
   grp.userData.h = hEff + 0.5;
   return grp;
@@ -306,6 +311,20 @@ function muskPearls(scale) {
   return g;
 }
 
+function dotTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,238,205,1)');
+  grd.addColorStop(0.35, 'rgba(255,214,150,.55)');
+  grd.addColorStop(1, 'rgba(255,200,130,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function dust(n) {
   const pos = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
@@ -318,8 +337,8 @@ function dust(n) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   return new THREE.Points(g, new THREE.PointsMaterial({
-    color: 0xf0c98c, size: 0.028, transparent: true, opacity: 0.72,
-    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+    color: 0xf5d3a0, size: 0.075, map: dotTexture(), transparent: true, opacity: 0.55,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, alphaTest: 0.01
   }));
 }
 
@@ -329,7 +348,9 @@ const key = new THREE.DirectionalLight(0xfff3e0, 2.1); key.position.set(2.6, 3.4
 const fill = new THREE.DirectionalLight(0xcfd9ea, 0.5); fill.position.set(-3.2, 1.2, 2.2);
 const rim = new THREE.DirectionalLight(0xffc98f, 1.5); rim.position.set(-1.6, 2.4, -3.4);
 const bounce = new THREE.PointLight(0xd98a3c, 1.6, 6, 2); bounce.position.set(0.2, -0.6, 1.1);
-scene.add(key, fill, rim, bounce);
+const rimW = new THREE.DirectionalLight(0xffd3a4, 1.7); rimW.position.set(-2.6, 1.7, -2.0);
+const rimC = new THREE.DirectionalLight(0xa8c6ff, 1.0); rimC.position.set(2.8, 2.1, -2.6);
+scene.add(key, fill, rim, bounce, rimW, rimC);
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(26, 26),
@@ -358,8 +379,8 @@ refl.traverse((o) => {
 });
 scene.add(refl);
 
-const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7a3f10, cheap: true, label: false });
-const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x9a5a1c, cheap: true, label: false });
+const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7d4512, trans: 0.9, label: false });
+const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x8a4c16, trans: 0.9, label: false });
 sideA.position.set(-1.28, -2.2, -0.12);
 sideB.position.set(1.28, -2.2, -0.12);
 scene.add(sideA, sideB);
@@ -401,6 +422,19 @@ const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a, b, t) => a + (b - a) * t;
 
+const SUBJ_W = [1.3, 1.45, 1.45, 3.05, 3.05];
+let bands = [];
+function measureBands() {
+  const secs = Array.from(document.querySelectorAll('section.stage'));
+  bands = secs.map((sec) => {
+    const p = sec.querySelector('.panel');
+    const f = sec.querySelector('.foot');
+    if (!p) return 0.45;
+    const used = p.offsetHeight + (f ? f.offsetHeight : 0) + 10;
+    return Math.min(0.62, Math.max(0.15, (H - used) / H));
+  });
+}
+
 let progress = 0, targetProgress = 0;
 let px = 0, py = 0, tx = 0, ty = 0;
 let W = window.innerWidth, H = window.innerHeight;
@@ -424,10 +458,22 @@ function camAt(p) {
     lerp(a.l[2], b.l[2], t)
   ];
   if (small) {
-    look[1] -= 1.22;
-    pos[2] *= 1.62;
-    pos[1] = pos[1] * 0.9 - 0.12;
-    fov *= 1.12;
+    fov *= 1.1;
+    const b0 = bands[i] == null ? 0.42 : bands[i];
+    const b1 = bands[i + 1] == null ? 0.42 : bands[i + 1];
+    const band = Math.max(0.15, Math.min(0.62, lerp(b0, b1, t)));
+    const subjW = lerp(SUBJ_W[i], SUBJ_W[i + 1], t);
+    const aspect = W / H;
+    let visH = 2 * pos[2] * Math.tan((fov * Math.PI) / 360);
+    const needH = 2.0 / Math.max(0.2, band * 0.86);
+    const needW = subjW / (0.9 * aspect);
+    const want = Math.max(visH, needH, needW);
+    if (want > visH) {
+      const k = want / visH;
+      pos[0] *= k; pos[1] *= k; pos[2] *= k;
+      visH = want;
+    }
+    look[1] = 0.16 - (1 - band) * (visH / 2);
   } else {
     look[0] += side;
   }
@@ -457,6 +503,7 @@ function resize() {
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.85));
   renderer.setSize(W, H, false);
+  measureBands();
   readScroll();
 }
 window.addEventListener('resize', resize, { passive: true });
@@ -477,13 +524,13 @@ function frameBody() {
   const dt = Math.min(0.05, clock.getDelta());
   const t = clock.elapsedTime;
 
-  progress += (targetProgress - progress) * (reduced ? 1 : 0.085);
+  progress += (targetProgress - progress) * (reduced ? 1 : 0.12);
 
   tx += (px - tx) * 0.05;
   ty += (py - ty) * 0.05;
 
   const c = camAt(progress);
-  const k = reduced ? 1 : 0.12;
+  const k = reduced ? 1 : 0.16;
   camPos.x += (c.pos[0] + tx * 0.16 - camPos.x) * k;
   camPos.y += (c.pos[1] - ty * 0.12 - camPos.y) * k;
   camPos.z += (c.pos[2] - camPos.z) * k;
@@ -494,7 +541,7 @@ function frameBody() {
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   if (Math.abs(camera.fov - c.fov) > 0.02) {
-    camera.fov += (c.fov - camera.fov) * 0.1;
+    camera.fov += (c.fov - camera.fov) * 0.14;
     camera.updateProjectionMatrix();
   }
 
@@ -532,6 +579,11 @@ function frameBody() {
   if (firstFrame) {
     firstFrame = false;
     canvas.classList.add('ready');
+    document.body.classList.add('gl-ready');
+    measureBands();
   }
 }
+measureBands();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBands).catch(function () {});
+setTimeout(measureBands, 600);
 frame();
