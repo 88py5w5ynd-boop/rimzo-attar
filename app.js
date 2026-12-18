@@ -34,11 +34,18 @@ function hasWebGL() {
   }
 }
 
+/* نفس مقياس الرسم في كل سكشن: المشهد بيتظبط على مقاس الـstage */
+function fitDistance(camera, boxW, boxH, fill) {
+  const t = Math.tan((camera.fov * Math.PI) / 360);
+  const f = fill || 0.8;
+  return Math.max(boxH / 2 / (t * f), boxW / 2 / (t * camera.aspect * f));
+}
+
 function sectionProgress(el) {
+  if (!el) return 0.5;
   const r = el.getBoundingClientRect();
-  const total = r.height - window.innerHeight;
-  if (total <= 8) return clamp(1 - (r.bottom - window.innerHeight) / r.height, 0, 1);
-  return clamp(-r.top / total, 0, 1);
+  const vh = window.innerHeight;
+  return clamp((vh - r.top) / (vh + r.height), 0, 1);
 }
 
 /* ---------------- boot ---------------- */
@@ -446,7 +453,7 @@ function start(THREE) {
   }
 
   /* ================= HERO ================= */
-  function heroScene() {
+  function heroScene(el) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(PAPER);
     scene.environment = ENV_LIGHT;
@@ -513,7 +520,7 @@ function start(THREE) {
       scene,
       camera,
       update(t) {
-        const p = clamp(window.scrollY / Math.max(1, window.innerHeight), 0, 1);
+        const p = sectionProgress(el);
         bottle.rotation.y = -0.42 + p * 0.95 + Math.sin(t * 0.5) * 0.035 + pointer.x * 0.18;
         bottle.rotation.x = Math.sin(t * 0.4) * 0.02 + pointer.y * 0.05;
         bottle.rotation.z = Math.sin(t * 0.28) * 0.012;
@@ -527,15 +534,15 @@ function start(THREE) {
         ring.rotation.z = 0.05 + Math.sin(t * 0.22) * 0.05;
         ring2.rotation.z = -0.08 + Math.cos(t * 0.19) * 0.05;
         dust.rotation.y = t * 0.03;
-        camera.position.z = 5.75 - p * 0.3;
+        camera.position.z = fitDistance(camera, 3.0, 2.5, 0.86) - p * 0.22;
         camera.position.x = pointer.x * 0.1;
-        camera.lookAt(0, 0.02 + p * 0.05, 0);
+        camera.lookAt(0, 0.02 + p * 0.04, 0);
       }
     };
   }
 
   /* ================= RECIPE ================= */
-  function recipeScene() {
+  function recipeScene(el) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(PAPER);
     scene.environment = ENV_LIGHT;
@@ -609,23 +616,20 @@ function start(THREE) {
     const rows = Array.from(document.querySelectorAll('.ing li'));
     const PCT = [0.24, 0.55, 0.73, 1];
     let active = -1;
+    let hoverIdx = -1;
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', () => (hoverIdx = i));
+      r.addEventListener('pointerleave', () => (hoverIdx = -1));
+    });
 
     return {
       scene,
       camera,
       update(t) {
         if (rows.length) {
-          const mid = window.innerHeight * 0.55;
-          let best = 1e9;
-          let idx = 0;
-          rows.forEach((r, i) => {
-            const b = r.getBoundingClientRect();
-            const d = Math.abs((b.top + b.bottom) / 2 - mid);
-            if (d < best) {
-              best = d;
-              idx = i;
-            }
-          });
+          const sp = sectionProgress(el);
+          let idx = clamp(Math.floor((sp - 0.14) / 0.62 * rows.length), 0, rows.length - 1);
+          if (hoverIdx >= 0) idx = hoverIdx;
           if (idx !== active) {
             active = idx;
             objs.forEach((o, i) => {
@@ -666,6 +670,7 @@ function start(THREE) {
 
         rig.rotation.y = Math.sin(t * 0.24) * 0.13;
         camera.position.x = 0.1 + Math.sin(t * 0.2) * 0.06;
+        camera.position.z = fitDistance(camera, 1.2, 1.9, 0.86);
         camera.lookAt(0, 0.1, 0);
         dust.rotation.y = t * 0.04;
       }
@@ -752,12 +757,12 @@ function start(THREE) {
           d.rotation.y = t * 0.2 * (i % 2 === 0 ? 1 : -1) + p * (0.5 + i * 0.45);
         });
         rig.rotation.y = Math.sin(t * 0.18) * 0.12;
-        camera.position.y = 1.16 + p * 0.24;
-        camera.position.z = 3.95 - p * 0.1;
-        camera.lookAt(0, 0.6 + p * 0.22, 0);
+        camera.position.y = 1.02 + p * 0.14;
+        camera.position.z = fitDistance(camera, 1.75, 1.62, 0.86);
+        camera.lookAt(0, 0.54 + p * 0.14, 0);
         dust.rotation.y = -t * 0.05;
         notes.forEach((n, i) => {
-          const on = p > i * 0.26 + 0.02;
+          const on = p > 0.2 + i * 0.26;
           if (on !== n.classList.contains('is-on')) n.classList.toggle('is-on', on);
         });
       }
@@ -774,20 +779,20 @@ function start(THREE) {
     const el = document.getElementById('shelf');
 
     const slab = new THREE.Mesh(
-      new THREE.BoxGeometry(9, 0.12, 1.9),
+      new THREE.BoxGeometry(3.9, 0.12, 1.5),
       new THREE.MeshStandardMaterial({ color: 0xe6decb, roughness: 0.5, metalness: 0.06, envMapIntensity: 1.2 })
     );
-    slab.position.set(0, -0.06, -0.2);
+    slab.position.set(0, -0.06, -0.12);
     scene.add(slab);
 
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(9, 0.05, 0.06), new THREE.MeshStandardMaterial({ color: 0xcbbfa4, roughness: 0.55 }));
-    lip.position.set(0, -0.13, 0.74);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.05, 0.06), new THREE.MeshStandardMaterial({ color: 0xcbbfa4, roughness: 0.55 }));
+    lip.position.set(0, -0.13, 0.56);
     scene.add(lip);
 
     const specs = [
-      { x: -0.78, w: 0.8, h: 1.0, depth: 0.4, liquid: 0x7f3f08, capColor: 0x2c3626, lines: ['EAU DE PARFUM', '٥٠ مل'] },
-      { x: 0.52, w: 0.9, h: 1.16, depth: 0.45, liquid: 0xa85a12, capColor: 0x1f2519, lines: ['EAU DE PARFUM', '٥٠ مل'] },
-      { x: 1.74, w: 0.74, h: 0.88, depth: 0.36, liquid: 0xc07a22, capColor: 0x3b2a1a, lines: ['EAU DE PARFUM', '٣٠ مل'] }
+      { x: -1.26, w: 0.8, h: 1.0, depth: 0.4, liquid: 0x7f3f08, capColor: 0x2c3626, lines: ['EAU DE PARFUM', '٥٠ مل'] },
+      { x: 0.04, w: 0.9, h: 1.16, depth: 0.45, liquid: 0xa85a12, capColor: 0x1f2519, lines: ['EAU DE PARFUM', '٥٠ مل'] },
+      { x: 1.26, w: 0.74, h: 0.88, depth: 0.36, liquid: 0xc07a22, capColor: 0x3b2a1a, lines: ['EAU DE PARFUM', '٣٠ مل'] }
     ];
     const bottles = specs.map((s) => {
       const b = makeBottle({ w: s.w, h: s.h, depth: s.depth, r: s.w * 0.2, liquid: s.liquid, capColor: s.capColor, label: true, labelLines: s.lines });
@@ -831,10 +836,10 @@ function start(THREE) {
       camera,
       update(t) {
         const p = smooth(sectionProgress(el || document.body));
-        camera.position.x = lerp(small ? -0.35 : -0.75, small ? 0.85 : 1.15, p) + pointer.x * 0.24;
-        camera.position.y = (small ? 1.55 : 1.3) + Math.sin(p * Math.PI) * 0.1 - pointer.y * 0.08;
-        camera.position.z = camZ - Math.sin(p * Math.PI) * 0.5;
-        camera.lookAt(0, 0.7, 0);
+        camera.position.x = lerp(-0.3, 0.3, p) + pointer.x * 0.16;
+        camera.position.y = 1.12 + Math.sin(p * Math.PI) * 0.07 - pointer.y * 0.05;
+        camera.position.z = fitDistance(camera, 3.5, 1.85, 0.9) - Math.sin(p * Math.PI) * 0.26;
+        camera.lookAt(0, 0.5, 0);
         bottles.forEach((b, i) => {
           const isHover = hover === i;
           b.position.y = lerp(b.position.y, b.userData.baseY + (isHover ? 0.07 : 0), 0.12);
@@ -929,8 +934,9 @@ function start(THREE) {
         }
         vg.attributes.position.needsUpdate = true;
         dust.rotation.y = t * 0.04;
-        camera.position.x = Math.sin(t * 0.16) * 0.35;
-        camera.lookAt(0, 0.02, 0);
+        camera.position.x = Math.sin(t * 0.16) * 0.2;
+        camera.position.z = fitDistance(camera, 1.7, 2.5, 0.86);
+        camera.lookAt(0, 0.05, 0);
       }
     };
   }
@@ -955,6 +961,7 @@ function start(THREE) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     renderer.setScissorTest(false);
+    renderer.setClearColor(0x000000, 0);
     renderer.clear();
     renderer.setScissorTest(true);
     for (const s of scenes) {
