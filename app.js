@@ -205,7 +205,7 @@ function makeBottle(o) {
   liq.translate(0, -hEff * (1 - opt.level) * 0.5, 0);
   grp.add(new THREE.Mesh(liq, new THREE.MeshPhysicalMaterial({
     color: opt.liquid, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04,
-    envMapIntensity: 1.1, transmission: opt.cheap ? 0 : 0.35, thickness: 0.3, ior: 1.36
+    envMapIntensity: 1.1, transmission: 0, thickness: 0.3, ior: 1.36
   })));
 
   if (opt.label) {
