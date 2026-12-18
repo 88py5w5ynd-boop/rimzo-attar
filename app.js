@@ -540,13 +540,13 @@ function frameBody() {
   const dt = Math.min(0.05, clock.getDelta());
   const t = clock.elapsedTime;
 
-  progress += (targetProgress - progress) * (reduced ? 1 : 0.12);
+  progress += (targetProgress - progress) * (reduced ? 1 : 1 - Math.exp(-dt * 6.5));
 
-  tx += (px - tx) * 0.05;
-  ty += (py - ty) * 0.05;
+  tx += (px - tx) * (1 - Math.exp(-dt * 4));
+  ty += (py - ty) * (1 - Math.exp(-dt * 4));
 
   const c = camAt(progress);
-  const k = reduced ? 1 : 0.16;
+  const k = reduced ? 1 : 1 - Math.exp(-dt * 9);
   camPos.x += (c.pos[0] + tx * 0.16 - camPos.x) * k;
   camPos.y += (c.pos[1] - ty * 0.12 - camPos.y) * k;
   camPos.z += (c.pos[2] - camPos.z) * k;
@@ -557,7 +557,7 @@ function frameBody() {
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   if (Math.abs(camera.fov - c.fov) > 0.02) {
-    camera.fov += (c.fov - camera.fov) * 0.14;
+    camera.fov += (c.fov - camera.fov) * (1 - Math.exp(-dt * 9));
     camera.updateProjectionMatrix();
   }
 
