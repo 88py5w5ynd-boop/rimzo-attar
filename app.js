@@ -479,7 +479,7 @@ function camAt(p) {
     const dx = pos[0], dy = pos[1] - sy, dz = pos[2];
     const d0 = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const visH0 = 2 * d0 * halfTan;
-    const needH = 1.95 / Math.max(0.2, band * 0.92);
+    const needH = 1.95 / Math.max(0.2, band * 0.86);
     const needW = subjW / (0.94 * aspect);
     const want = Math.max(visH0, needH, needW);
     const k = want / visH0;
