@@ -474,7 +474,7 @@ function solveFrame(i) {
   const topNDC = 1 - (2 * topPad) / H;
   const botNDC = 1 - (2 * (band * H - botPad)) / H;
   const desH = Math.max(0.05, topNDC - botNDC);
-  const desW = 0.84;
+  const desW = 1.78;
   const tgt = (topNDC + botNDC) / 2;
 
   box.getCenter(_c);
