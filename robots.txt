@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://88py5w5ynd-boop.github.io/rimzo-attar/sitemap.xml

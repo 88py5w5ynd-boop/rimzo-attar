@@ -1,6 +1,11 @@
 /* عطّار — v3 : لوحة WebGL واحدة، خمسة مشاهد 3D */
 const root = document.documentElement;
-const WA = '201000000000';
+/* رقم واتساب الدكانة — مكان واحد بس. غيّره هنا وفي data-wa في index.html */
+const WA = (document.body.dataset.wa || '201000000000').replace(/\D/g, '');
+const waDisplay = (n) => {
+  const d = n.replace(/^20/, '');
+  return d.length === 10 ? `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : n;
+};
 
 /* ---------------- UI ---------------- */
 const waLink = (txt) => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
@@ -12,6 +17,46 @@ document.querySelectorAll('[data-order]').forEach((el) => {
 });
 const waMain = document.getElementById('wa-main');
 if (waMain) waMain.setAttribute('href', waLink('أهلاً عطّار، عايز أعرف المتاح من الدفعة ٤٢.'));
+
+const waNum = document.getElementById('wa-num');
+if (waNum) waNum.textContent = waDisplay(WA);
+
+/* ---------------- topbar + القسم الحالي ---------------- */
+const topbar = document.querySelector('.topbar');
+const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+const navTargets = navLinks
+  .map((a) => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+if (topbar) {
+  const onScroll = () => topbar.classList.toggle('is-stuck', window.scrollY > 6);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+if (navTargets.length && 'IntersectionObserver' in window) {
+  const seen = new Map();
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => seen.set(e.target, e.intersectionRatio));
+      let best = null;
+      let bestR = 0;
+      seen.forEach((r, el) => {
+        if (r > bestR) {
+          bestR = r;
+          best = el;
+        }
+      });
+      navLinks.forEach((a) => {
+        const on = best && a.getAttribute('href') === '#' + best.id;
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    },
+    { threshold: [0, 0.15, 0.35, 0.6, 0.85], rootMargin: '-72px 0px -40% 0px' }
+  );
+  navTargets.forEach((t) => io.observe(t));
+}
 
 /* ---------------- env ---------------- */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
