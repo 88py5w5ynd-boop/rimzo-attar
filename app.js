@@ -20,8 +20,16 @@ if (waMain) {
 const canvas = document.getElementById('gl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 900px)').matches;
-const PR = Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.85);
-const DUST = small ? 260 : 620;
+const UA = navigator.userAgent || '';
+const isAndroid = /Android/i.test(UA);
+const forceLite = /[?&]lite=1/.test(location.search);
+const cores = navigator.hardwareConcurrency || 4;
+const devMem = navigator.deviceMemory || 4;
+/* جهاز ضعيف: أندرويد بعدد أنوية قليل أو رامات قليلة → زجاج بدون transmission */
+const lowEnd = forceLite || (isAndroid && (cores <= 4 || devMem <= 3));
+const PR = Math.min(window.devicePixelRatio || 1,
+  lowEnd ? 1.25 : isAndroid ? 1.45 : small ? 1.6 : 1.85);
+const DUST = lowEnd ? 140 : small ? 220 : 620;
 
 function webglOK() {
   try {
@@ -38,7 +46,7 @@ if (!canvas || !webglOK()) {
 /* ---------- الرندرر ---------- */
 const renderer = new THREE.WebGLRenderer({
   canvas,
-  antialias: !small,
+  antialias: !small && !lowEnd,
   alpha: false,
   powerPreference: 'high-performance',
   stencil: false
@@ -48,7 +56,7 @@ renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
-if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = small ? 0.5 : 0.75;
+if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = lowEnd ? 0.4 : small ? 0.5 : 0.75;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(31, window.innerWidth / window.innerHeight, 0.1, 60);
@@ -174,8 +182,8 @@ function glassMat(tint, trans) {
 /* زجاج رخيص للقننيات البعيدة (من غير transmission) */
 function glassCheap() {
   return new THREE.MeshPhysicalMaterial({
-    color: 0xdfe7e4, metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05,
-    transparent: true, opacity: 0.42, depthWrite: false, envMapIntensity: 2, side: THREE.DoubleSide
+    color: 0xe6ecea, metalness: 0, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04,
+    transparent: true, opacity: 0.5, depthWrite: false, envMapIntensity: 2.4, side: THREE.DoubleSide
   });
 }
 
@@ -200,8 +208,8 @@ function makeBottle(o) {
   const grp = new THREE.Group();
   const geo = new THREE.ExtrudeGeometry(roundedShape(opt.w, opt.h, opt.r), {
     depth: Math.max(0.06, opt.depth - opt.bevel * 2),
-    bevelEnabled: true, bevelSize: opt.bevel, bevelThickness: opt.bevel, bevelSegments: small ? 3 : 5,
-    curveSegments: small ? 14 : 24, steps: 1
+    bevelEnabled: true, bevelSize: opt.bevel, bevelThickness: opt.bevel, bevelSegments: lowEnd ? 2 : small ? 3 : 5,
+    curveSegments: lowEnd ? 10 : small ? 14 : 24, steps: 1
   });
   geo.center();
   geo.computeVertexNormals();
@@ -224,7 +232,7 @@ function makeBottle(o) {
     labels.push(label);
   }
 
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(opt.w * 0.135, opt.w * 0.17, 0.16, small ? 14 : 24), opt.cheap ? glassCheap() : glassMat(0xf0dcc0));
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(opt.w * 0.135, opt.w * 0.17, 0.16, lowEnd ? 10 : small ? 14 : 24), opt.cheap ? glassCheap() : glassMat(0xf0dcc0));
   neck.position.y = hEff / 2 + 0.06;
   grp.add(neck);
 
@@ -374,7 +382,7 @@ halo.scale.set(4.6, 4.6, 1);
 halo.position.set(0, 0.1, -1.6);
 scene.add(halo);
 
-const hero = makeBottle({ w: 1.0, h: 1.32, depth: 0.46, r: 0.19 });
+const hero = makeBottle({ w: 1.0, h: 1.32, depth: 0.46, r: 0.19, cheap: lowEnd });
 hero.position.y = 0;
 scene.add(hero);
 
@@ -388,8 +396,8 @@ refl.traverse((o) => {
 });
 scene.add(refl);
 
-const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0xb4742a, trans: 0.9 });
-const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0xc0802f, trans: 0.9 });
+const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0xb4742a, trans: 0.9, cheap: lowEnd });
+const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0xc0802f, trans: 0.9, cheap: lowEnd });
 sideA.position.set(-1.28, -2.2, -0.12);
 sideB.position.set(1.28, -2.2, -0.12);
 scene.add(sideA, sideB);
@@ -590,7 +598,7 @@ function resize() {
   W = window.innerWidth; H = window.innerHeight;
   camera.aspect = W / H;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.85));
+  renderer.setPixelRatio(PR);
   renderer.setSize(W, H, false);
   measureBands();
   readScroll();
@@ -607,10 +615,25 @@ function frame() {
   try { frameBody(); } catch (e) { if (!window.__frameErr) window.__frameErr = String((e && e.stack) || e); }
 }
 
+let fpsN = 0, fpsAcc = 0, fpsChecked = false;
 function frameBody() {
   if (document.hidden) return;
 
-  const dt = Math.min(0.05, clock.getDelta());
+  const rawDt = clock.getDelta();
+  const dt = Math.min(0.05, rawDt);
+  /* لو الرندر واقع على جهاز أضعف من المتوقع: نشيل الزجاج الغالي في أول ٩٠ فريم */
+  if (!fpsChecked) {
+    fpsN++; fpsAcc += rawDt;
+    if (fpsN >= 90) {
+      fpsChecked = true;
+      const avg = fpsAcc / fpsN;
+      if (avg > 0.028 && hero.children[0] && hero.children[0].material) {
+        hero.children[0].material.dispose && hero.children[0].material.dispose();
+        hero.children[0].material = glassCheap();
+        if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = 0.4;
+      }
+    }
+  }
   const t = clock.elapsedTime;
 
   progress += (targetProgress - progress) * (reduced ? 1 : 1 - Math.exp(-dt * 6.5));
