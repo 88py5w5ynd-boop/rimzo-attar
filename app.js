@@ -188,7 +188,7 @@ function roundedShape(w, h, r) {
 }
 
 function makeBottle(o) {
-  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0x8a4a12, label: true, cheap: false, level: 0.62 }, o);
+  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0x6d3a0d, label: true, cheap: false, level: 0.55 }, o);
   const grp = new THREE.Group();
   const geo = new THREE.ExtrudeGeometry(roundedShape(opt.w, opt.h, opt.r), {
     depth: Math.max(0.06, opt.depth - opt.bevel * 2),
@@ -348,6 +348,16 @@ const hero = makeBottle({ w: 1.0, h: 1.32, depth: 0.46, r: 0.19 });
 hero.position.y = 0;
 scene.add(hero);
 
+/* انعكاس وهمي على الأرض */
+const refl = makeBottle({ w: 1.0, h: 1.32, depth: 0.46, r: 0.19, cheap: true, label: false, liquid: 0x5c2f08 });
+refl.scale.y = -1;
+refl.position.y = -1.6;
+refl.traverse((o) => {
+  if (o.isSprite) { o.visible = false; return; }
+  if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.16; o.material.depthWrite = false; }
+});
+scene.add(refl);
+
 const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7a3f10, cheap: true, label: false });
 const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x9a5a1c, cheap: true, label: false });
 sideA.position.set(-1.28, -2.2, -0.12);
@@ -380,7 +390,7 @@ scene.add(sparkle);
 
 /* ---------- مسار الكاميرا مع السكرول ---------- */
 const KEYS = [
-  { p: [0.50, 0.26, 3.25], l: [0.00, 0.08, 0], fov: 30, side: 0.42 },   // هيرو: كلوز أب
+  { p: [0.50, 0.26, 3.95], l: [0.00, 0.06, 0], fov: 30, side: 0.42 },   // هيرو: كلوز أب
   { p: [1.75, 0.50, 4.15], l: [0.00, 0.05, 0], fov: 32, side: 0.82 },   // الوصفة: ٣/٤
   { p: [-2.05, 0.86, 4.05], l: [0.00, 0.05, 0], fov: 33, side: -0.82 }, // الطبقات: الناحية التانية
   { p: [0.25, 1.02, 5.30], l: [0.00, 0.00, 0], fov: 34, side: 0.78 },   // الرف: سحب لورا
@@ -414,10 +424,10 @@ function camAt(p) {
     lerp(a.l[2], b.l[2], t)
   ];
   if (small) {
-    look[1] -= 0.66;
-    pos[2] *= 1.1;
-    pos[1] *= 0.92;
-    fov *= 1.22;
+    look[1] -= 0.74;
+    pos[2] *= 1.72;
+    pos[1] *= 0.9;
+    fov *= 1.12;
   } else {
     look[0] += side;
   }
