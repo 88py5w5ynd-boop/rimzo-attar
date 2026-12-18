@@ -250,7 +250,7 @@ h3{font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;margin:0 0 4p
     width:100%;border:0;border-top:1px solid var(--line);border-radius:0;
     background:linear-gradient(180deg,rgba(12,10,8,.72),rgba(9,7,6,.94));
     -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
-    padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+    padding:14px 18px calc(22px + env(safe-area-inset-bottom));
   }
   .panel--hero{background:linear-gradient(180deg,rgba(9,7,6,.42),rgba(9,7,6,.82))}
   .panel--order{margin-bottom:0}
