@@ -182,8 +182,8 @@ function glassMat(tint, trans) {
 /* زجاج رخيص للقننيات البعيدة (من غير transmission) */
 function glassCheap() {
   return new THREE.MeshPhysicalMaterial({
-    color: 0xe6ecea, metalness: 0, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04,
-    transparent: true, opacity: 0.5, depthWrite: false, envMapIntensity: 2.4, side: THREE.DoubleSide
+    color: 0xffffff, metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03,
+    transparent: true, opacity: 0.26, depthWrite: false, envMapIntensity: 3.0, side: THREE.DoubleSide
   });
 }
 
