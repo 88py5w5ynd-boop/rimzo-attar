@@ -275,12 +275,12 @@ h3{font-family:'Almarai',sans-serif;font-weight:800;font-size:16px;margin:0 0 4p
 
   .weights li{padding:8px 0;gap:0 12px}
   .w-name{font-size:16px}
-  .w-note{font-size:14px;line-height:1.5}
+  .w-note{font-size:15px;line-height:1.55}
   .w-val{font-size:18px}
   .batch{margin:10px 0 0;font-size:13px}
 
   .layers li{padding:8px 0;gap:11px}
-  .layers p{font-size:14.5px;line-height:1.55}
+  .layers p{font-size:15px;line-height:1.6}
   .l-i{flex:0 0 30px;height:30px;font-size:12.5px}
 
   .shelf{grid-template-columns:1fr;gap:7px;margin:12px 0 10px}
@@ -290,7 +290,7 @@ h3{font-family:'Almarai',sans-serif;font-weight:800;font-size:16px;margin:0 0 4p
   }
   .item .i-n{display:none}
   .item h3{font-size:17px;grid-column:1;margin:0}
-  .i-note{grid-column:1;font-size:13px;margin:0;line-height:1.45}
+  .i-note{grid-column:1;font-size:14px;margin:0;line-height:1.5}
   .i-price{grid-column:2;grid-row:1 / span 2;margin:0;font-size:19px;text-align:left}
   .btn{grid-column:1 / span 2;margin-top:8px;padding:10px 12px;font-size:15px;min-height:46px}
   .fine{font-size:13px;line-height:1.55}
