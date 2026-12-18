@@ -154,7 +154,7 @@
 
 </main>
 
-<script>window.__errs=[];addEventListener("error",function(e){window.__errs.push(String(e.message||e.error))});addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</script>
+<script>window.__errs=[];addEventListener("error",function(e){window.__errs.push(String((e.error&&e.error.stack)||e.message||e.error))});addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</script>
 <script type="module" src="app.js?v=11"></script>
 <script>
   /* تصفير الكاش القديم مرة واحدة، وبعدين شيل الـservice worker */

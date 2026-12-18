@@ -458,6 +458,10 @@ let firstFrame = true;
 
 function frame() {
   requestAnimationFrame(frame);
+  try { frameBody(); } catch (e) { if (!window.__frameErr) window.__frameErr = String((e && e.stack) || e); }
+}
+
+function frameBody() {
   if (document.hidden) return;
 
   const dt = Math.min(0.05, clock.getDelta());
