@@ -209,7 +209,7 @@ function makeBottle(o) {
   })));
 
   if (opt.label) {
-    const lm = new THREE.MeshStandardMaterial({ map: labelTexture(), transparent: true, roughness: 0.85, metalness: 0, depthWrite: false });
+    const lm = new THREE.MeshBasicMaterial({ map: labelTexture(), transparent: true, depthWrite: false, opacity: 0.95 });
     const label = new THREE.Mesh(new THREE.PlaneGeometry(opt.w * 0.62, opt.w * 0.62), lm);
     label.position.set(0, -0.02, opt.depth / 2 + 0.004);
     grp.add(label);
@@ -424,9 +424,9 @@ function camAt(p) {
     lerp(a.l[2], b.l[2], t)
   ];
   if (small) {
-    look[1] -= 0.74;
-    pos[2] *= 1.72;
-    pos[1] *= 0.9;
+    look[1] -= 1.22;
+    pos[2] *= 2.15;
+    pos[1] = pos[1] * 0.9 - 0.12;
     fov *= 1.12;
   } else {
     look[0] += side;
