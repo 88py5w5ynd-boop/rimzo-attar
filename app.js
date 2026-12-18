@@ -183,7 +183,7 @@ function glassMat(tint, trans) {
 function glassCheap() {
   return new THREE.MeshPhysicalMaterial({
     color: 0xffffff, metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03,
-    transparent: true, opacity: 0.26, depthWrite: false, envMapIntensity: 3.0, side: THREE.DoubleSide
+    transparent: true, opacity: 0.16, depthWrite: false, envMapIntensity: 2.6, side: THREE.DoubleSide
   });
 }
 
@@ -205,6 +205,7 @@ function roundedShape(w, h, r) {
 
 function makeBottle(o) {
   const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0xb4742a, label: true, cheap: false, level: 0.55 }, o);
+  if (opt.cheap) opt.level = 0.94;
   const grp = new THREE.Group();
   const geo = new THREE.ExtrudeGeometry(roundedShape(opt.w, opt.h, opt.r), {
     depth: Math.max(0.06, opt.depth - opt.bevel * 2),
