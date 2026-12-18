@@ -431,23 +431,99 @@ const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const SUBJ_W = [1.35, 1.5, 1.5, 3.75, 3.75];
 const secEls = Array.from(document.querySelectorAll('section.stage'));
 let bands = [];
 let tops = [];
+let W = window.innerWidth, H = window.innerHeight;
+
+/* صناديق الأجسام اللي الكاميرا بتأطّرها في كل وقفة */
+function bottleBox(obj) {
+  const b = new THREE.Box3().setFromObject(obj);
+  return b;
+}
+const SUBJ = [];
+function buildSubjects() {
+  SUBJ[0] = SUBJ[1] = SUBJ[2] = bottleBox(hero);
+  const yA = sideA.position.y, yB = sideB.position.y;
+  sideA.position.y = 0; sideB.position.y = 0;
+  sideA.updateMatrixWorld(true); sideB.updateMatrixWorld(true);
+  const b = bottleBox(hero).clone();
+  b.union(bottleBox(sideA)); b.union(bottleBox(sideB));
+  sideA.position.y = yA; sideB.position.y = yB;
+  sideA.updateMatrixWorld(true); sideB.updateMatrixWorld(true);
+  SUBJ[3] = SUBJ[4] = b;
+}
+
+/* إطار دقيق: بتحسب المسافة والزاوية بحيث صندوق القنينة كله (من الغطا للقاع)
+   يقع جوه المستطيل المسموح فوق البانل، بهوامش أمان. مفيش تخمين. */
+const MPOS = [], MLOOK = [], MFOV = [];
+const _c = new THREE.Vector3(), _dir = new THREE.Vector3(), _C = new THREE.Vector3(),
+      _L = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3(),
+      _u = new THREE.Vector3(), _v = new THREE.Vector3(), _P = new THREE.Vector3();
+const _up = new THREE.Vector3(0, 1, 0);
+
+function solveFrame(i) {
+  const box = SUBJ[i] || SUBJ[0];
+  if (!box) return;
+  const fov = KEYS[i].fov * 1.1;
+  const halfTan = Math.tan((fov * Math.PI) / 360);
+  const aspect = W / H;
+  const band = Math.min(0.68, Math.max(0.24, bands[i] == null ? 0.44 : bands[i]));
+  const topPad = Math.max(12, H * 0.05);
+  const botPad = Math.max(10, H * 0.02);
+  const topNDC = 1 - (2 * topPad) / H;
+  const botNDC = 1 - (2 * (band * H - botPad)) / H;
+  const desH = Math.max(0.05, topNDC - botNDC);
+  const desW = 0.84;
+  const tgt = (topNDC + botNDC) / 2;
+
+  box.getCenter(_c);
+  _dir.set(KEYS[i].p[0] - KEYS[i].l[0], KEYS[i].p[1] - KEYS[i].l[1], KEYS[i].p[2] - KEYS[i].l[2]).normalize();
+  let d = Math.max(2.2, KEYS[i].p[2]);
+  let lookY = _c.y;
+  for (let it = 0; it < 7; it++) {
+    _C.copy(_c).addScaledVector(_dir, d);
+    _L.set(0, lookY, 0);
+    _f.copy(_L).sub(_C).normalize();
+    _r.crossVectors(_f, _up).normalize();
+    _u.crossVectors(_r, _f).normalize();
+    let minY = 1e9, maxY = -1e9, minX = 1e9, maxX = -1e9;
+    for (let ci = 0; ci < 8; ci++) {
+      _P.set(ci & 1 ? box.max.x : box.min.x, ci & 2 ? box.max.y : box.min.y, ci & 4 ? box.max.z : box.min.z);
+      _v.copy(_P).sub(_C);
+      const z = _v.dot(_f);
+      if (z <= 0.02) { minY = -9; maxY = 9; break; }
+      const nx = _v.dot(_r) / (z * halfTan * aspect);
+      const ny = _v.dot(_u) / (z * halfTan);
+      if (nx < minX) minX = nx; if (nx > maxX) maxX = nx;
+      if (ny < minY) minY = ny; if (ny > maxY) maxY = ny;
+    }
+    const sc = Math.max((maxY - minY) / desH, (maxX - minX) / desW);
+    lookY += ((maxY + minY) / 2 - tgt) * d * halfTan;
+    if (it > 2 && Math.abs(sc - 1) < 0.012) break;
+    d *= Math.max(0.4, Math.min(2.6, sc));
+  }
+  _C.copy(_c).addScaledVector(_dir, d);
+  MPOS[i] = _C.clone();
+  MLOOK[i] = new THREE.Vector3(0, lookY, 0);
+  MFOV[i] = fov;
+}
+
 function measureBands() {
+  W = window.innerWidth; H = window.innerHeight;
   bands = secEls.map((sec) => {
     const p = sec.querySelector('.panel');
     if (!p) return 0.5;
     const top = p.getBoundingClientRect().top - sec.getBoundingClientRect().top;
-    return Math.min(0.74, Math.max(0.22, top / H));
+    return Math.min(0.68, Math.max(0.24, top / H));
   });
   tops = secEls.map((s2) => s2.offsetTop);
+  buildSubjects();
+  for (let i = 0; i < KEYS.length; i++) solveFrame(i);
 }
 
 let progress = 0, targetProgress = 0;
 let px = 0, py = 0, tx = 0, ty = 0;
-let W = window.innerWidth, H = window.innerHeight;
 
 function camAt(p) {
   const n = KEYS.length - 1;
@@ -456,7 +532,6 @@ function camAt(p) {
   const t = ease(x - i);
   const a = KEYS[i], b = KEYS[i + 1];
   const side = lerp(a.side, b.side, t);
-  let fov = lerp(a.fov, b.fov, t);
   const pos = [
     lerp(a.p[0], b.p[0], t),
     lerp(a.p[1], b.p[1], t),
@@ -467,30 +542,17 @@ function camAt(p) {
     lerp(a.l[1], b.l[1], t),
     lerp(a.l[2], b.l[2], t)
   ];
+  let fov = lerp(a.fov, b.fov, t);
   if (small) {
-    fov *= 1.1;
-    const b0 = bands[i] == null ? 0.42 : bands[i];
-    const b1 = bands[i + 1] == null ? 0.42 : bands[i + 1];
-    const band = Math.max(0.15, Math.min(0.62, lerp(b0, b1, t)));
-    const subjW = lerp(SUBJ_W[i], SUBJ_W[i + 1], t);
-    const aspect = W / H;
-    const halfTan = Math.tan((fov * Math.PI) / 360);
-    const sy = 0.22;
-    const dx = pos[0], dy = pos[1] - sy, dz = pos[2];
-    const d0 = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    const visH0 = 2 * d0 * halfTan;
-    const needH = 1.95 / Math.max(0.2, band * 0.86);
-    const needW = subjW / (0.94 * aspect);
-    const want = Math.max(visH0, needH, needW);
-    const k = want / visH0;
-    pos[0] = dx * k;
-    pos[1] = sy + dy * k;
-    pos[2] = dz * k;
-    const d = d0 * k;
-    const delta = (1 - band) * d * halfTan;
+    const A = MPOS[i] || MPOS[0], B = MPOS[i + 1] || A;
+    const LA = MLOOK[i] || new THREE.Vector3(0, 0.2, 0), LB = MLOOK[i + 1] || LA;
+    pos[0] = lerp(A.x, B.x, t);
+    pos[1] = lerp(A.y, B.y, t);
+    pos[2] = lerp(A.z, B.z, t);
     look[0] = 0;
-    look[1] = sy - delta;
+    look[1] = lerp(LA.y, LB.y, t);
     look[2] = 0;
+    fov = lerp(MFOV[i] || a.fov * 1.1, MFOV[i + 1] || b.fov * 1.1, t);
   } else {
     look[0] += side;
   }
