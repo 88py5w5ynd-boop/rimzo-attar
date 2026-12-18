@@ -355,13 +355,16 @@ sideB.position.set(1.28, -2.2, -0.12);
 scene.add(sideA, sideB);
 
 /* المكوّنات — أجسام 3D حقيقية حوالين القنينة */
+const ingGroup = new THREE.Group();
+if (small) ingGroup.scale.setScalar(0.66);
+scene.add(ingGroup);
 const ing = [];
 function place(obj, x, y, z, s) {
   obj.position.set(x, y, z);
   obj.scale.setScalar(s || 1);
   obj.userData.base = { x, y, z };
   obj.userData.phase = Math.random() * Math.PI * 2;
-  scene.add(obj);
+  ingGroup.add(obj);
   ing.push(obj);
   return obj;
 }
@@ -377,11 +380,11 @@ scene.add(sparkle);
 
 /* ---------- مسار الكاميرا مع السكرول ---------- */
 const KEYS = [
-  { p: [0.55, 0.18, 2.55], l: [0.00, 0.05, 0], fov: 30, side: 0.42 },   // هيرو: كلوز أب
-  { p: [1.60, 0.44, 2.80], l: [0.00, 0.02, 0], fov: 32, side: 0.78 },   // الوصفة: ٣/٤
-  { p: [-1.90, 0.78, 2.55], l: [0.00, 0.05, 0], fov: 33, side: -0.78 }, // الطبقات: الناحية التانية
-  { p: [0.20, 0.98, 4.10], l: [0.00, -0.02, 0], fov: 34, side: 0.72 },  // الرف: سحب لورا
-  { p: [0.00, 0.58, 5.05], l: [0.00, -0.16, 0], fov: 35, side: 0.00 }   // الطلب: واسع
+  { p: [0.50, 0.26, 3.25], l: [0.00, 0.08, 0], fov: 30, side: 0.42 },   // هيرو: كلوز أب
+  { p: [1.75, 0.50, 4.15], l: [0.00, 0.05, 0], fov: 32, side: 0.82 },   // الوصفة: ٣/٤
+  { p: [-2.05, 0.86, 4.05], l: [0.00, 0.05, 0], fov: 33, side: -0.82 }, // الطبقات: الناحية التانية
+  { p: [0.25, 1.02, 5.30], l: [0.00, 0.00, 0], fov: 34, side: 0.78 },   // الرف: سحب لورا
+  { p: [0.00, 0.72, 6.30], l: [0.00, -0.10, 0], fov: 35, side: 0.00 }   // الطلب: واسع
 ];
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -411,10 +414,10 @@ function camAt(p) {
     lerp(a.l[2], b.l[2], t)
   ];
   if (small) {
-    look[1] -= 0.62;
-    look[0] = look[0];
-    pos[2] *= 1.14;
+    look[1] -= 0.66;
+    pos[2] *= 1.1;
     pos[1] *= 0.92;
+    fov *= 1.22;
   } else {
     look[0] += side;
   }
