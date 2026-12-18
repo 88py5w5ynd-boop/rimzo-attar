@@ -119,23 +119,30 @@ function radial(stops) {
 const SHADOW = radial([[0, 'rgba(0,0,0,.72)'], [0.42, 'rgba(0,0,0,.34)'], [1, 'rgba(0,0,0,0)']]);
 const GLOW = radial([[0, 'rgba(255,214,160,.55)'], [0.45, 'rgba(226,150,80,.2)'], [1, 'rgba(226,150,80,0)']]);
 
-function labelTexture(name) {
+function labelTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const g = c.getContext('2d');
-  g.clearRect(0, 0, 512, 512);
+  g.fillStyle = '#f1e7d3';
+  g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = 'rgba(150,104,52,.55)';
+  g.lineWidth = 4;
+  g.strokeRect(14, 14, 484, 484);
   g.textAlign = 'center';
-  g.fillStyle = 'rgba(246,238,224,.94)';
-  g.font = '800 96px Almarai, serif';
-  g.fillText('عطّار', 256, 210);
-  g.fillStyle = 'rgba(198,150,96,.9)';
-  g.fillRect(176, 244, 160, 2);
-  g.fillStyle = 'rgba(226,206,178,.8)';
-  g.font = '400 30px "IBM Plex Sans Arabic", sans-serif';
-  g.fillText('EAU DE PARFUM', 256, 300);
-  g.fillStyle = 'rgba(198,150,96,.75)';
+  g.fillStyle = '#241a10';
+  g.font = '800 104px Almarai, serif';
+  g.fillText('عطّار', 256, 196);
+  g.fillStyle = '#9a6b33';
+  g.fillRect(186, 228, 140, 3);
+  g.fillStyle = '#5a4a36';
   g.font = '400 26px "IBM Plex Sans Arabic", sans-serif';
-  g.fillText('الإسكندرية ١٩٤٧', 256, 350);
+  g.fillText('EAU DE PARFUM', 256, 282);
+  g.fillStyle = '#8a7357';
+  g.font = '400 26px "IBM Plex Sans Arabic", sans-serif';
+  g.fillText('٥٠ مل', 256, 330);
+  g.fillStyle = '#7a6449';
+  g.font = '400 22px "IBM Plex Sans Arabic", sans-serif';
+  g.fillText('الإسكندرية ١٩٤٧', 256, 400);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -143,6 +150,7 @@ function labelTexture(name) {
 }
 
 /* ---------- مواد ---------- */
+const labels = [];
 const brass = (rough) => new THREE.MeshStandardMaterial({
   color: 0xc08a52, metalness: 1, roughness: rough == null ? 0.24 : rough, envMapIntensity: 1.6
 });
@@ -209,10 +217,11 @@ function makeBottle(o) {
   })));
 
   if (opt.label) {
-    const lm = new THREE.MeshBasicMaterial({ map: labelTexture(), transparent: true, depthWrite: false, opacity: 0.95 });
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(opt.w * 0.62, opt.w * 0.62), lm);
-    label.position.set(0, -0.02, opt.depth / 2 + 0.004);
+    const lm = new THREE.MeshStandardMaterial({ map: labelTexture(), roughness: 0.72, metalness: 0, envMapIntensity: 0.5 });
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(opt.w * 0.68, opt.w * 0.68), lm);
+    label.position.set(0, -0.04, opt.depth / 2 + 0.006);
     grp.add(label);
+    labels.push(label);
   }
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(opt.w * 0.135, opt.w * 0.17, 0.16, small ? 14 : 24), opt.cheap ? glassCheap() : glassMat(0xf0dcc0));
@@ -354,14 +363,14 @@ scene.add(key, fill, rim, bounce, rimW, rimC);
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(26, 26),
-  new THREE.MeshStandardMaterial({ color: 0x100c09, roughness: 0.42, metalness: 0.35, envMapIntensity: 0.9 })
+  new THREE.MeshStandardMaterial({ color: 0x0b0907, roughness: 0.68, metalness: 0.18, envMapIntensity: 0.55 })
 );
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.8;
 scene.add(floor);
 
-const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, opacity: 0.5, blending: THREE.AdditiveBlending }));
-halo.scale.set(5.4, 5.4, 1);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, opacity: 0.32, blending: THREE.AdditiveBlending }));
+halo.scale.set(4.6, 4.6, 1);
 halo.position.set(0, 0.1, -1.6);
 scene.add(halo);
 
@@ -379,8 +388,8 @@ refl.traverse((o) => {
 });
 scene.add(refl);
 
-const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7d4512, trans: 0.9, label: false });
-const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x8a4c16, trans: 0.9, label: false });
+const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7d4512, trans: 0.9 });
+const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x8a4c16, trans: 0.9 });
 sideA.position.set(-1.28, -2.2, -0.12);
 sideB.position.set(1.28, -2.2, -0.12);
 scene.add(sideA, sideB);
@@ -422,7 +431,7 @@ const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const SUBJ_W = [1.3, 1.45, 1.45, 3.05, 3.05];
+const SUBJ_W = [1.35, 1.5, 1.5, 3.7, 3.7];
 let bands = [];
 function measureBands() {
   const secs = Array.from(document.querySelectorAll('section.stage'));
@@ -465,7 +474,7 @@ function camAt(p) {
     const subjW = lerp(SUBJ_W[i], SUBJ_W[i + 1], t);
     const aspect = W / H;
     let visH = 2 * pos[2] * Math.tan((fov * Math.PI) / 360);
-    const needH = 2.0 / Math.max(0.2, band * 0.86);
+    const needH = 2.05 / Math.max(0.2, band * 0.8);
     const needW = subjW / (0.9 * aspect);
     const want = Math.max(visH, needH, needW);
     if (want > visH) {
@@ -473,7 +482,7 @@ function camAt(p) {
       pos[0] *= k; pos[1] *= k; pos[2] *= k;
       visH = want;
     }
-    look[1] = 0.16 - (1 - band) * (visH / 2);
+    look[1] = 0.12 - (1 - band) * (visH / 2) - visH * 0.02;
   } else {
     look[0] += side;
   }
@@ -572,7 +581,7 @@ function frameBody() {
   const mat = sparkle.material;
   mat.opacity = 0.5 + Math.sin(t * 0.8) * 0.12;
 
-  halo.material.opacity = 0.34 + Math.sin(t * 0.5) * 0.06;
+  halo.material.opacity = 0.24 + Math.sin(t * 0.5) * 0.05;
 
   renderer.render(scene, camera);
 
@@ -584,6 +593,15 @@ function frameBody() {
   }
 }
 measureBands();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBands).catch(function () {});
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () {
+    labels.forEach(function (m) {
+      if (m.material.map) m.material.map.dispose();
+      m.material.map = labelTexture();
+      m.material.needsUpdate = true;
+    });
+    measureBands();
+  }).catch(function () {});
+}
 setTimeout(measureBands, 600);
 frame();
