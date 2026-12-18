@@ -239,18 +239,20 @@ h3{font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;margin:0 0 4p
     display:flex;flex-direction:column;justify-content:flex-end;
     align-items:stretch;
     padding:0;
-    min-height:100svh;
+    min-height:0;
   }
+  .stage--hero{min-height:100svh}
+  .stage:not(.stage--hero){padding-top:46svh}
   .stage::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:70%;
-    background:linear-gradient(180deg,rgba(8,6,5,0),rgba(8,6,5,.55) 34%,rgba(8,6,5,.9) 78%);
+    content:"";position:absolute;left:0;right:0;bottom:0;height:40%;
+    background:linear-gradient(180deg,rgba(8,6,5,0),rgba(8,6,5,.42) 60%,rgba(8,6,5,.62));
     pointer-events:none;z-index:-1;
   }
   .panel,.panel--wide,.panel--order{
     width:100%;border:0;border-top:1px solid var(--line);border-radius:0;
-    background:linear-gradient(180deg,rgba(9,7,6,.58),rgba(9,7,6,.86));
+    background:linear-gradient(180deg,rgba(12,10,8,.72),rgba(9,7,6,.94));
     -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
-    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    padding:14px 18px calc(16px + env(safe-area-inset-bottom));
   }
   .panel--hero{background:linear-gradient(180deg,rgba(9,7,6,.42),rgba(9,7,6,.82))}
   .panel--order{margin-bottom:0}
@@ -258,24 +260,24 @@ h3{font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;margin:0 0 4p
   .hint{display:none}
 
   h1{font-size:clamp(29px,8.4vw,38px);margin:0 0 14px}
-  h2{font-size:clamp(21px,6.2vw,27px);margin:0 0 12px;line-height:1.28}
-  .lede{font-size:13.5px;line-height:1.68;margin:0 0 16px}
+  h2{font-size:clamp(20px,5.8vw,25px);margin:0 0 8px;line-height:1.25}
+  .lede{font-size:12.8px;line-height:1.6;margin:0 0 12px}
   .kicker{font-size:11px;margin:0 0 12px}
-  .num{margin:0 0 12px;font-size:10.5px}
+  .num{margin:0 0 9px;font-size:10px}
 
   .stats{gap:0;padding-top:14px;justify-content:space-between}
   .stats li{flex:1}
   .stats b{font-size:22px}
   .stats span{font-size:10.5px;margin-top:6px;line-height:1.35}
 
-  .weights li{padding:10px 0;gap:1px 12px}
-  .w-name{font-size:14px}
-  .w-note{font-size:11.5px;line-height:1.5}
+  .weights li{padding:8px 0;gap:0 12px}
+  .w-name{font-size:13.5px}
+  .w-note{font-size:11px;line-height:1.42}
   .w-val{font-size:16px}
-  .batch{margin:14px 0 0;font-size:11px}
+  .batch{margin:10px 0 0;font-size:10.5px}
 
-  .layers li{padding:9px 0;gap:12px}
-  .layers p{font-size:12px;line-height:1.55}
+  .layers li{padding:8px 0;gap:11px}
+  .layers p{font-size:11.5px;line-height:1.5}
   .l-i{flex:0 0 26px;height:26px;font-size:11px}
 
   .shelf{grid-template-columns:1fr;gap:7px;margin:12px 0 10px}

@@ -47,7 +47,7 @@ renderer.setPixelRatio(PR);
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.18;
 if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = small ? 0.5 : 0.75;
 
 const scene = new THREE.Scene();
@@ -94,9 +94,9 @@ function bgTexture() {
   c.width = 512; c.height = 512;
   const g = c.getContext('2d');
   const grd = g.createRadialGradient(256, 170, 20, 256, 250, 330);
-  grd.addColorStop(0, '#2a1d13');
-  grd.addColorStop(0.42, '#150f0a');
-  grd.addColorStop(1, '#070505');
+  grd.addColorStop(0, '#3d2b1a');
+  grd.addColorStop(0.44, '#1b1410');
+  grd.addColorStop(1, '#0a0807');
   g.fillStyle = grd; g.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -167,8 +167,8 @@ function glassMat(tint, trans) {
     clearcoat: 1,
     clearcoatRoughness: 0.03,
     envMapIntensity: 2.6,
-    attenuationColor: new THREE.Color(tint),
-    attenuationDistance: 2.2
+    attenuationColor: new THREE.Color(0xfff0da),
+    attenuationDistance: 5
   });
 }
 /* زجاج رخيص للقننيات البعيدة (من غير transmission) */
@@ -196,7 +196,7 @@ function roundedShape(w, h, r) {
 }
 
 function makeBottle(o) {
-  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0x7d4512, label: true, cheap: false, level: 0.55 }, o);
+  const opt = Object.assign({ w: 1, h: 1.3, r: 0.2, depth: 0.46, bevel: 0.055, liquid: 0xb4742a, label: true, cheap: false, level: 0.55 }, o);
   const grp = new THREE.Group();
   const geo = new THREE.ExtrudeGeometry(roundedShape(opt.w, opt.h, opt.r), {
     depth: Math.max(0.06, opt.depth - opt.bevel * 2),
@@ -353,17 +353,17 @@ function dust(n) {
 
 /* ---------- بناء المشهد ---------- */
 scene.add(new THREE.AmbientLight(0xfff2df, 0.16));
-const key = new THREE.DirectionalLight(0xfff3e0, 2.1); key.position.set(2.6, 3.4, 3.2);
+const key = new THREE.DirectionalLight(0xfff3e0, 2.6); key.position.set(2.6, 3.4, 3.2);
 const fill = new THREE.DirectionalLight(0xcfd9ea, 0.5); fill.position.set(-3.2, 1.2, 2.2);
 const rim = new THREE.DirectionalLight(0xffc98f, 1.5); rim.position.set(-1.6, 2.4, -3.4);
-const bounce = new THREE.PointLight(0xd98a3c, 1.6, 6, 2); bounce.position.set(0.2, -0.6, 1.1);
-const rimW = new THREE.DirectionalLight(0xffd3a4, 1.7); rimW.position.set(-2.6, 1.7, -2.0);
-const rimC = new THREE.DirectionalLight(0xa8c6ff, 1.0); rimC.position.set(2.8, 2.1, -2.6);
+const bounce = new THREE.PointLight(0xe09a4c, 2.2, 7, 2); bounce.position.set(0.2, -0.6, 1.1);
+const rimW = new THREE.DirectionalLight(0xffd3a4, 2.2); rimW.position.set(-2.6, 1.7, -2.0);
+const rimC = new THREE.DirectionalLight(0xa8c6ff, 1.4); rimC.position.set(2.8, 2.1, -2.6);
 scene.add(key, fill, rim, bounce, rimW, rimC);
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(26, 26),
-  new THREE.MeshStandardMaterial({ color: 0x0b0907, roughness: 0.68, metalness: 0.18, envMapIntensity: 0.55 })
+  new THREE.MeshStandardMaterial({ color: 0x161009, roughness: 0.6, metalness: 0.2, envMapIntensity: 0.55 })
 );
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.8;
@@ -388,8 +388,8 @@ refl.traverse((o) => {
 });
 scene.add(refl);
 
-const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0x7d4512, trans: 0.9 });
-const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0x8a4c16, trans: 0.9 });
+const sideA = makeBottle({ w: 0.88, h: 1.16, depth: 0.4, r: 0.17, liquid: 0xb4742a, trans: 0.9 });
+const sideB = makeBottle({ w: 0.8, h: 1.05, depth: 0.36, r: 0.16, liquid: 0xc0802f, trans: 0.9 });
 sideA.position.set(-1.28, -2.2, -0.12);
 sideB.position.set(1.28, -2.2, -0.12);
 scene.add(sideA, sideB);
@@ -431,17 +431,18 @@ const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const SUBJ_W = [1.35, 1.5, 1.5, 3.7, 3.7];
+const SUBJ_W = [1.35, 1.5, 1.5, 3.75, 3.75];
+const secEls = Array.from(document.querySelectorAll('section.stage'));
 let bands = [];
+let tops = [];
 function measureBands() {
-  const secs = Array.from(document.querySelectorAll('section.stage'));
-  bands = secs.map((sec) => {
+  bands = secEls.map((sec) => {
     const p = sec.querySelector('.panel');
-    const f = sec.querySelector('.foot');
-    if (!p) return 0.45;
-    const used = p.offsetHeight + (f ? f.offsetHeight : 0) + 10;
-    return Math.min(0.62, Math.max(0.15, (H - used) / H));
+    if (!p) return 0.5;
+    const top = p.getBoundingClientRect().top - sec.getBoundingClientRect().top;
+    return Math.min(0.74, Math.max(0.22, top / H));
   });
+  tops = secEls.map((s2) => s2.offsetTop);
 }
 
 let progress = 0, targetProgress = 0;
@@ -474,12 +475,12 @@ function camAt(p) {
     const subjW = lerp(SUBJ_W[i], SUBJ_W[i + 1], t);
     const aspect = W / H;
     const halfTan = Math.tan((fov * Math.PI) / 360);
-    const sy = 0.12;
+    const sy = 0.22;
     const dx = pos[0], dy = pos[1] - sy, dz = pos[2];
     const d0 = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const visH0 = 2 * d0 * halfTan;
-    const needH = 2.05 / Math.max(0.2, band * 0.8);
-    const needW = subjW / (0.9 * aspect);
+    const needH = 1.95 / Math.max(0.2, band * 0.92);
+    const needW = subjW / (0.94 * aspect);
     const want = Math.max(visH0, needH, needW);
     const k = want / visH0;
     pos[0] = dx * k;
@@ -501,10 +502,20 @@ const camLook = new THREE.Vector3(0, 0.05, 0);
 let camFov = 30;
 
 function readScroll() {
-  const doc = document.documentElement;
-  const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-  targetProgress = clamp01(window.scrollY / max);
+  const y = window.scrollY;
+  const n = tops.length;
+  if (!n) { targetProgress = 0; return; }
+  if (y <= tops[0]) { targetProgress = 0; return; }
+  for (let i = 0; i < n - 1; i++) {
+    if (y < tops[i + 1]) {
+      const span = Math.max(1, tops[i + 1] - tops[i]);
+      targetProgress = (i + (y - tops[i]) / span) / (n - 1);
+      return;
+    }
+  }
+  targetProgress = 1;
 }
+
 window.addEventListener('scroll', readScroll, { passive: true });
 readScroll();
 
@@ -611,5 +622,8 @@ if (document.fonts && document.fonts.ready) {
     measureBands();
   }).catch(function () {});
 }
-setTimeout(measureBands, 600);
+setTimeout(measureBands, 400);
+setTimeout(measureBands, 1500);
+setInterval(measureBands, 1500);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', measureBands, { passive: true });
 frame();
