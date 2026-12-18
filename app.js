@@ -5,13 +5,13 @@ import * as THREE from './three169.js';
 const WA = (document.body.dataset.wa || '201000000000').replace(/\D/g, '');
 const waLink = (txt) => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-order]').forEach((el) => {
-  el.setAttribute('href', waLink(`سلام، عايز أطلب ${el.dataset.order} من دفعة ٤٢.`));
+  el.setAttribute('href', waLink(`سلام، عايز أطلب ${el.dataset.order} من عطّار.`));
   el.setAttribute('target', '_blank');
   el.setAttribute('rel', 'noopener');
 });
 const waMain = document.getElementById('wa-main');
 if (waMain) {
-  waMain.setAttribute('href', waLink('سلام، عايز أعرف إيه المتاح من دفعة ٤٢.'));
+  waMain.setAttribute('href', waLink('سلام، عايز أعرف المتاح عند عطّار.'));
   waMain.setAttribute('target', '_blank');
   waMain.setAttribute('rel', 'noopener');
 }
@@ -28,7 +28,7 @@ const devMem = navigator.deviceMemory || 4;
 /* جهاز ضعيف: أندرويد بعدد أنوية قليل أو رامات قليلة → زجاج بدون transmission */
 const lowEnd = forceLite || (isAndroid && (cores <= 4 || devMem <= 3));
 const PR = Math.min(window.devicePixelRatio || 1,
-  lowEnd ? 1.25 : isAndroid ? 1.45 : small ? 1.6 : 1.85);
+  lowEnd ? 1.25 : isAndroid ? 1.4 : small ? 1.5 : 1.6);
 const DUST = lowEnd ? 140 : small ? 220 : 620;
 
 function webglOK() {
