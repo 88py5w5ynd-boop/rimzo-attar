@@ -402,7 +402,7 @@ function camAt(p) {
   const t = ease(x - i);
   const a = KEYS[i], b = KEYS[i + 1];
   const side = lerp(a.side, b.side, t);
-  const fov = lerp(a.fov, b.fov, t);
+  let fov = lerp(a.fov, b.fov, t);
   const pos = [
     lerp(a.p[0], b.p[0], t),
     lerp(a.p[1], b.p[1], t),
