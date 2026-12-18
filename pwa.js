@@ -70,7 +70,7 @@
       }
       if (btn) btn.hidden = true;
     } else if (txt) {
-      txt.textContent = 'ثبّت «عطّار» على شاشتك — تفتح زي التطبيق، وبدون شريط المتصفح.';
+      txt.textContent = 'ثبّت «عطّار» على شاشتك — تفتح بضغطة، وتشتغل من غير نت.';
     }
     chip.hidden = false;
     requestAnimationFrame(() => chip.classList.add('is-in'));

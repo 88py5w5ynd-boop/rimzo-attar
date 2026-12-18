@@ -11,12 +11,12 @@ const waDisplay = (n) => {
 const waLink = (txt) => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 
 document.querySelectorAll('[data-order]').forEach((el) => {
-  el.setAttribute('href', waLink(`أهلاً عطّار، عايز أطلب ${el.dataset.order}.`));
+  el.setAttribute('href', waLink(`سلام، عايز أطلب ${el.dataset.order} من دفعة ٤٢.`));
   el.setAttribute('target', '_blank');
   el.setAttribute('rel', 'noopener');
 });
 const waMain = document.getElementById('wa-main');
-if (waMain) waMain.setAttribute('href', waLink('أهلاً عطّار، عايز أعرف المتاح من الدفعة ٤٢.'));
+if (waMain) waMain.setAttribute('href', waLink('سلام، عايز أعرف إيه المتاح من دفعة ٤٢.'));
 
 const waNum = document.getElementById('wa-num');
 if (waNum) waNum.textContent = waDisplay(WA);
@@ -513,7 +513,7 @@ function start(THREE) {
   /* ================= HERO ================= */
   function heroScene(el) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(sceneBG());
+    scene.background = null;
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
@@ -602,7 +602,7 @@ function start(THREE) {
   /* ================= RECIPE ================= */
   function recipeScene(el) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(sceneBG());
+    scene.background = null;
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
@@ -738,7 +738,7 @@ function start(THREE) {
   /* ================= LAYERS ================= */
   function layersScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(sceneBG());
+    scene.background = null;
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
@@ -830,7 +830,7 @@ function start(THREE) {
   /* ================= SHELF ================= */
   function shelfScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(sceneBG());
+    scene.background = null;
     scene.environment = ENV_LIGHT;
     baseLights(scene);
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
@@ -915,9 +915,9 @@ function start(THREE) {
   /* ================= ORDER ================= */
   function orderScene() {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(sceneBG('--scene-bg-dark'));
+    scene.background = null;
     scene.environment = ENV_DARK;
-    scene.fog = new THREE.Fog(0x1f2519, 4.2, 11);
+    scene.fog = new THREE.Fog(0x1d3b39, 4.2, 11);
 
     const key = new THREE.SpotLight(0xffd9a3, 60, 14, 0.55, 0.75, 1.4);
     key.position.set(1.8, 3.4, 3.2);
