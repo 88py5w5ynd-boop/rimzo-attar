@@ -69,7 +69,7 @@ function boot() {
   const group = new THREE.Group();
   scene.add(group);
 
-  let glassMat = null, chromeMat = null, labelMesh = null;
+  let glassMat = null, chromeMat = null, labelMesh = null, haloMesh = null;
 
   if (warm) {
     /* ===== قنينة عطر ===== */
@@ -140,6 +140,12 @@ function boot() {
     }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
 
+    /* هالة دافئة خلف القنينة تفصلها عن الأسود */
+    haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 7.2), new THREE.MeshBasicMaterial({
+      map: haloTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9
+    }));
+    haloMesh.position.set(0, 1.12, -2.8); scene.add(haloMesh);
+
     /* انعكاس: نسخة مقلوبة من السايل والغطا على الأرضية */
     const refl = new THREE.Group();
     const juiceRefl = new THREE.Mesh(new THREE.LatheGeometry(jp, 40), new THREE.MeshBasicMaterial({ color: 0x6b3108, transparent: true, opacity: 0.22, depthWrite: false }));
@@ -205,6 +211,18 @@ function boot() {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
 
+  function haloTex() {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(128, 128, 8, 128, 128, 126);
+    grd.addColorStop(0, 'rgba(255,176,92,0.55)');
+    grd.addColorStop(0.35, 'rgba(226,132,44,0.28)');
+    grd.addColorStop(0.7, 'rgba(150,74,20,0.09)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+
   /* إنجرافينج: الاسم + خط رفيع + سنة */
   function engraveTex() {
     const c = document.createElement('canvas'); c.width = 512; c.height = 512;
@@ -238,6 +256,12 @@ function boot() {
       camera.position.y = narrow ? 1.35 : 1.35;
       camera.lookAt(narrow ? 0 : 0, narrow ? 0.62 : 1.02, 0);
       group.position.x = narrow ? 0 : -1.3;
+      if (haloMesh) {
+        haloMesh.position.x = group.position.x;
+        haloMesh.position.y = narrow ? 1.02 : 1.12;
+        haloMesh.scale.setScalar(narrow ? 0.52 : 1);
+        haloMesh.material.opacity = narrow ? 0.55 : 0.9;
+      }
     } else {
       camera.position.z = narrow ? 4.9 : 4.3;
       camera.position.y = narrow ? 0.30 : 0.20;
