@@ -2,7 +2,7 @@
 import * as THREE from './three169.js';
 
 /* ---------- واتساب ---------- */
-const WA = (document.body.dataset.wa || '').replace(/\D/g, '');
+const WA = (document.body.dataset.wa || '201000000000').replace(/\D/g, '');
 const waLink = (txt) => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-order]').forEach((el) => {
   el.setAttribute('href', waLink(`سلام، عايز أطلب ${el.dataset.order} من عطّار.`));
