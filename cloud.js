@@ -189,7 +189,7 @@
 
 
   /* قائمة المنتجات بتترسم من البيانات — إضافة أو مسح منتج من اللوحة بيظهر هنا */
-  var LIST = {"container": ".shelf", "item": "article.item", "name": "h3", "price": ".i-price", "priceFmt": "firstNode", "attrs": [{"sel": "a.btn", "attr": "data-order", "from": "name"}], "linkSel": "a.btn"};
+  var LIST = {"container": "#cards", "item": "li.card", "name": "h3", "price": "b[data-price]", "priceFmt": "ar-unit", "desc": "p.card__notes", "img": "img", "attrs": [{"sel": "b[data-price]", "attr": "data-price", "from": "id"}, {"sel": "button.add", "attr": "data-name", "from": "name"}]};
   function matchItem(node, name) {
     var nm = node.querySelector(LIST.name);
     if (!nm) return false;

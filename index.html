@@ -2,176 +2,337 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="cloud.js?v=5"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عطّار — محل عطور في العطارين، الإسكندرية</title>
-<meta name="description" content="عطّار، محل عطور في شارع النبي دانيال، العطارين، الإسكندرية، من ١٩٤٧. تلات عطور: العطّارين ٨٥٠ جنيه، ستانلي ٧٤٠ جنيه، الأنفوشي ٦٢٠ جنيه. الطلب على واتساب.">
-<meta name="theme-color" content="#0a0807">
-<style>html,body{margin:0;padding:0;background:#080606;color:#f2e6d2;-webkit-text-size-adjust:100%}</style>
-<link rel="icon" href="icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:site_name" content="عطّار">
-<meta property="og:title" content="عطّار — محل عطور في العطارين، الإسكندرية">
-<meta property="og:description" content="محل عطور في شارع النبي دانيال من ١٩٤٧. تلات عطور بأسعار ٨٥٠ و٧٤٠ و٦٢٠ جنيه. الطلب على واتساب.">
-<meta property="og:url" content="https://88py5w5ynd-boop.github.io/rimzo-attar/">
-<meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-attar/og.jpg">
-<link rel="stylesheet" href="fonts.css?v=35">
-<link rel="stylesheet" href="style.css?v=35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عطّار — عطور بتتعمل على الطلب في العطارين، الإسكندرية</title>
+<meta name="description" content="عطّار: محل عطور من ١٩٤٧ في شارع النبي دانيال. تركيبات جاهزة، وعطر بيتعمل على الطلب من عود وورد ومسك وحمضيات. القنينة ٥٠ مل من ٧٤٠ ج.م.">
+<meta name="theme-color" content="#0D0B09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D0B09'/><rect x='24' y='22' width='16' height='26' rx='4' fill='%23B0894C'/><rect x='29' y='12' width='6' height='10' fill='%23B0894C'/></svg>">
+<style>
+@font-face{font-family:Almarai;src:url(fonts/Almarai-arabic-800.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:PlexAr;src:url(fonts/IBMPlexSansArabic-arabic-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:PlexLat;src:url(fonts/IBMPlexSansArabic-latin-400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--ink:#0D0B09;--ink2:#151109;--ivory:#F4EEE3;--gold:#B0894C;--gold2:#D3AE72;--muted:#9C9182;--line:#2B241C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ivory);font-family:PlexAr,system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Almarai,PlexAr,sans-serif;font-weight:800;margin:0;line-height:1.22}
+h1{font-size:clamp(29px,8.6vw,62px)}
+h2{font-size:clamp(23px,5.8vw,38px)}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+section[id]{scroll-margin-top:70px}
+.kick{font-family:PlexLat,PlexAr;font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.lead{font-size:clamp(15px,3.9vw,17px);color:#CFC6B6;max-width:50ch}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:0}
+
+/* بار */
+.bar{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .4s,box-shadow .4s}
+.bar__in{display:flex;align-items:center;gap:18px;height:62px}
+.brand{font-family:Almarai,sans-serif;font-size:22px;letter-spacing:.02em}
+.bar nav{display:none;gap:22px;margin-inline-start:auto;font-size:13.5px;color:#D8CFC0}
+.bar nav a{opacity:.8;transition:opacity .2s}
+.bar nav a:hover{opacity:1;color:var(--gold2)}
+.bar__cta{margin-inline-start:auto;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 18px;font-size:13px;transition:background .25s,color .25s}
+.bar__cta:hover{background:var(--gold);color:#161008}
+.bar.on{background:rgba(13,11,9,.95);box-shadow:0 1px 0 var(--line)}
+
+/* هيرو */
+.hero{padding:96px 0 0}
+.hero__in{display:grid;gap:26px}
+.hero__media{position:relative;overflow:hidden;aspect-ratio:4/3.2;background:#1A1410}
+.hero__media img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero__media::after{content:"";position:absolute;inset:0;border:1px solid rgba(176,137,76,.35);margin:10px;pointer-events:none}
+.hero h1{margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold2);display:block}
+.hero .lead{margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#161008;border-radius:2px;padding:14px 26px;font-weight:600;font-size:15px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--ivory);border:1px solid #4A3F31}
+.btn--ghost:hover{background:rgba(244,238,227,.07)}
+.hero__note{margin-top:18px;font-size:12.5px;color:var(--muted)}
+
+/* شريط */
+.ticker{margin-top:34px;border-block:1px solid var(--line);overflow:hidden}
+.ticker__row{display:flex;width:max-content;animation:mv 34s linear infinite}
+.ticker span{padding:11px 22px;font-size:11.5px;letter-spacing:.12em;color:#BCAF9C;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
+.ticker span::before{content:"◆";font-size:6px;color:var(--gold)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* تركيبات */
+.head{display:grid;gap:10px;margin-bottom:26px}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#5A4A34;transform:translateY(-3px)}
+.card__pic{aspect-ratio:4/3;overflow:hidden;background:#1A1410}
+.card__pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .5s;filter:saturate(.95)}
+.card:hover .card__pic img{transform:scale(1.05)}
+.card__body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:20px;letter-spacing:.01em}
+.card__notes{font-size:12.5px;color:var(--muted);margin:4px 0 14px;min-height:2.6em}
+.card__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card__foot b{font-family:Almarai,sans-serif;font-size:17px;color:var(--gold2)}
+.add{background:transparent;border:1px solid #4A3F31;color:var(--ivory);border-radius:2px;padding:8px 16px;font:500 12.5px PlexAr;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.add:hover{background:var(--gold);border-color:var(--gold);color:#161008}
+.mix__note{margin-top:16px;font-size:12.5px;color:var(--muted)}
+#offers:not([hidden]){display:grid;gap:10px;margin-top:16px}
+.offer{border:1px solid #4A3F31;padding:13px 16px}
+.offer b{font-size:15px;color:var(--gold2)}
+.offer p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* اعمل عطرك */
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step b{font-family:PlexLat;font-size:11px;color:var(--gold);padding-top:6px;letter-spacing:.1em}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* المحل */
+.shop{display:grid;gap:22px}
+.shop__pic{aspect-ratio:4/3;overflow:hidden;background:#1A1410}
+.shop__pic img{width:100%;height:100%;object-fit:cover}
+.spec{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.spec b{color:var(--gold);font-weight:400;font-size:11.5px;letter-spacing:.08em;padding-top:3px}
+
+/* أرقام */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;padding:30px 0;border-block:1px solid var(--line)}
+.stats b{display:block;font-family:Almarai,sans-serif;font-size:clamp(22px,6.4vw,32px);color:var(--gold2);line-height:1}
+.stats span{font-size:11px;color:var(--muted);display:block;margin-top:6px}
+
+/* فوتر */
+.ft{padding:32px 0 104px;border-top:1px solid var(--line);margin-top:6px}
+.ft__in{display:grid;gap:16px}
+.ft__brand{font-family:Almarai,sans-serif;font-size:21px}
+.ft p{color:var(--muted);font-size:13px}
+.ft a.tel{display:inline-block;margin-top:6px;font-family:PlexLat;direction:ltr}
+.ft__wa{display:inline-flex;border:1px solid var(--gold);color:var(--gold2);padding:11px 20px;font-size:13.5px}
+
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(13,11,9,.99),rgba(13,11,9,.86))}
+.dock a{display:flex;align-items:center;justify-content:center;background:var(--gold);color:#161008;border-radius:2px;padding:14px;font-weight:700;font-size:15px}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(min-width:720px){
+  .sec{padding:84px 0}
+  .bar nav{display:flex}
+  .bar__cta{margin-inline-start:0}
+  .hero{padding:120px 0 0}
+  .hero__in{grid-template-columns:1fr .9fr;gap:44px;align-items:center}
+  .hero__media{order:2;aspect-ratio:4/4.4}
+  .hero__text{order:1}
+  .cards{grid-template-columns:repeat(2,1fr);gap:20px}
+  .steps{grid-template-columns:repeat(2,1fr);gap:0 40px}
+  .shop{grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+  .shop__pic{aspect-ratio:3/3.6}
+  .ft__in{grid-template-columns:1.6fr 1fr 1fr}
+  .ft{padding-bottom:38px}
+  .dock{display:none}
+}
+@media(min-width:1024px){
+  .hero h1{font-size:clamp(44px,4.6vw,64px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+  .hero__media img{height:100%}
+}
+</style>
 </head>
-<body data-wa="201000000000">
+<body>
 
-<a class="skip" href="#wasfa">تخطَّ إلى المحتوى</a>
-
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<div class="fallback" aria-hidden="true">
-  <div class="fb-glow"></div>
-  <div class="fb-bottle">
-    <span class="fb-cap"></span>
-    <span class="fb-neck"></span>
-    <span class="fb-body"><span class="fb-liquid"></span><span class="fb-label">عطّار</span></span>
+<header class="bar" id="bar">
+  <div class="wrap bar__in">
+    <a class="brand" href="#top" id="brand">عطّار</a>
+    <nav>
+      <a href="#mix" id="navMix">التركيبات</a>
+      <a href="#make" id="navMake">اعمل عطرك</a>
+      <a href="#shop" id="navShop">المحل</a>
+    </nav>
+    <a class="bar__cta" id="barCta" href="https://wa.me/201000000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B7%D9%91%D8%A7%D8%B1.">اطلب عينة</a>
   </div>
-</div>
-
-<header class="top">
-  <a class="brand" href="#hero"><span class="mark">عطّار</span><span class="yr">١٩٤٧</span></a>
-  <nav class="nav" aria-label="تنقل">
-    <a href="#wasfa">المكوّنات</a>
-    <a href="#tabaqat">المراحل</a>
-    <a href="#raf">العطور</a>
-    <a href="#talab">الطلب</a>
-  </nav>
 </header>
 
-<main>
-
-  <section id="hero" class="stage stage--hero" data-stage="0">
-    <div class="panel panel--hero">
-      <p class="kicker">من ١٩٤٧ <span class="dot">·</span> العطارين، الإسكندرية</p>
-      <h1>عطور إسكندرية<br><span class="em">من ١٩٤٧.</span></h1>
-      <p class="lede">محل عطور في شارع النبي دانيال، بنعمل العطر على الطلب من أربع مكونات. تختار تركيبة جاهزة من التلاتة اللي على الرف، أو تعمل تركيبتك بنفسك. بنعبّي القنينة قدامك في نفس اليوم.</p>
-      <ul class="stats">
-        <li><b>١٩٤٧</b><span>سنة الفتح</span></li>
-        <li><b>٣</b><span>عطور جاهزة</span></li>
-        <li><b>٤</b><span>مكونات أساسية</span></li>
-      </ul>
-    </div>
-    <p class="hint" aria-hidden="true"><span>انزل تحت</span><i></i></p>
-  </section>
-
-  <section id="wasfa" class="stage stage--right" data-stage="1">
-    <div class="panel">
-      <p class="num">٠١</p>
-      <h2>كل عطر بيتعمل<br>من أربع مكونات.</h2>
-      <p class="lede">المكونات دي هي الأساس في التلات عطور. الفرق بين عطر وتاني في نسبة كل مكوّن، وبنقيسها بميزان في المحل.</p>
-      <ol class="weights">
-        <li><span class="w-name">برغموت كالابريا</span><span class="w-note">بيتعصر من قشر البرتقال. أول ريحة بتحسها، وبتختفي بعد أول دقيقة.</span><span class="w-val">٢٤٪</span></li>
-        <li><span class="w-name">ورد طائفي</span><span class="w-note">أكبر نسبة في التركيبة. هو اللي بيفضل على الهدوم لآخر اليوم.</span><span class="w-val">٣١٪</span></li>
-        <li><span class="w-name">عود كمبودي</span><span class="w-note">أغلى مكوّن عندنا. بيتحط آخر حاجة عشان ريحته تغلب اللي قبله.</span><span class="w-val">١٨٪</span></li>
-        <li><span class="w-name">مسك أبيض</span><span class="w-note">بيمسك الريحة على الجلد. من غيره العطر بيخلص بسرعة.</span><span class="w-val">٢٧٪</span></li>
-      </ol>
-      <p class="batch">التلات عطور بتتعمل من المكونات دي، وكل واحدة بنسب مختلفة.</p>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero__in">
+      <div class="hero__media"><img id="heroImg" src="img/hero.webp" alt="قنينة عطر على قماش غامق" width="1300" height="867" fetchpriority="high"></div>
+      <div class="hero__text">
+        <p class="kick" id="heroKicker">العطارين · الإسكندرية</p>
+        <h1><span id="heroTitle1">عطر بيتعمل على الطلب</span> <em id="heroTitle2">من ١٩٤٧.</em></h1>
+        <p class="lead" id="heroLead">محل عطور في شارع النبي دانيال. بنخلط قدامك من أربع مكونات: عود وورد ومسك وحمضيات. تختار تركيبة جاهزة، أو تعمل تركيبتك بنفسك.</p>
+        <div class="cta">
+          <a class="btn" id="heroBtn1" href="https://wa.me/201000000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B7%D9%91%D8%A7%D8%B1.">اطلب عينة</a>
+          <a class="btn btn--ghost" id="heroBtn2" href="#mix">شوف التركيبات</a>
+        </div>
+        <p class="hero__note" id="heroNote">من ١٠ الصبح لـ ١٠ بالليل · الجمعة من ٢ بعد الضهر</p>
+      </div>
     </div>
   </section>
 
-  <section id="tabaqat" class="stage stage--left" data-stage="2">
-    <div class="panel">
-      <p class="num">٠٢</p>
-      <h2>الريحة بتتغير على الجلد<br>خلال اليوم.</h2>
-      <p class="lede">العطر بيمشي في تلات مراحل. كل مرحلة ليها ريحة مختلفة، وده طبيعي في كل العطور.</p>
-      <ol class="layers">
-        <li><span class="l-i">١</span><div><h3>أول ربع ساعة</h3><p>برغموت وليمون. ريحة قوية وواضحة، وبتروح بعد شوية.</p></div></li>
-        <li><span class="l-i">٢</span><div><h3>بعد ساعة</h3><p>ورد وياسمين. دي الريحة اللي الناس بتشمها لما تقرب منك.</p></div></li>
-        <li><span class="l-i">٣</span><div><h3>آخر اليوم</h3><p>عود ومسك. أهدى، وبتفضل على الهدوم لليوم اللي بعده.</p></div></li>
-      </ol>
-    </div>
-  </section>
+  <div class="ticker" aria-hidden="true"><div class="ticker__row">
+    <span>خلط قدامك</span><span>زيوت مستوردة</span><span>تعبئة في نفس اليوم</span><span>عينات ٣ مل</span><span>من ١٩٤٧</span>
+    <span>خلط قدامك</span><span>زيوت مستوردة</span><span>تعبئة في نفس اليوم</span><span>عينات ٣ مل</span><span>من ١٩٤٧</span>
+  </div></div>
 
-  <section id="raf" class="stage stage--right" data-stage="3">
-    <div class="panel panel--wide">
-      <p class="num">٠٣</p>
-      <h2>تلات عطور<br>على الرف.</h2>
-      <p class="lede">كل واحد ليه تركيبة وسعر. بتشم التلاتة وتختار، وبنعملك القنينة في نفس اليوم.</p>
-      <div class="shelf">
-        <article class="item">
-          <p class="i-n">٠١</p>
+  <section class="sec wrap" id="mix">
+    <div class="head rv">
+      <p class="kick">٥٠ مل</p>
+      <h2 id="mixTitle">التركيبات</h2>
+      <p class="lead" id="mixSub">أربع تركيبات على الرف طول السنة، وكل واحدة ليها مزاجها. القنينة ٥٠ مل.</p>
+    </div>
+    <ul class="cards" id="cards">
+      <li class="card">
+        <div class="card__pic"><img src="img/amber.webp" alt="العطّارين" width="1300" height="900" loading="lazy"></div>
+        <div class="card__body">
           <h3>العطّارين</h3>
-          <p class="i-note">ورد طائفي وعود كمبودي <span class="dot">·</span> ٥٠ مل</p>
-          <p class="i-price">٨٥٠ <span>جنيه</span></p>
-          <a class="btn" data-order="العطّارين" href="#">اطلب من واتساب</a>
-        </article><script>window.__RimzoList&&window.__RimzoList()</script>
-        <article class="item">
-          <p class="i-n">٠٢</p>
+          <p class="card__notes">عود وورد طائفي · ٥٠ مل</p>
+          <div class="card__foot"><b data-price="850">850 ج.م</b>
+            <button class="add" type="button" data-name="العطّارين">اطلب</button></div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card__pic"><img src="img/vintage.webp" alt="ستانلي" width="1300" height="900" loading="lazy"></div>
+        <div class="card__body">
           <h3>ستانلي</h3>
-          <p class="i-note">برغموت ومسك أبيض <span class="dot">·</span> ٥٠ مل</p>
-          <p class="i-price">٧٤٠ <span>جنيه</span></p>
-          <a class="btn" data-order="ستانلي" href="#">اطلب من واتساب</a>
-        </article>
-        <article class="item">
-          <p class="i-n">٠٣</p>
-          <h3>الأنفوشي</h3>
-          <p class="i-note">ياسمين وبنزوين <span class="dot">·</span> ٣٠ مل</p>
-          <p class="i-price">٦٢٠ <span>جنيه</span></p>
-          <a class="btn" data-order="الأنفوشي" href="#">اطلب من واتساب</a>
-        </article>
-      </div>
-      <p class="fine">الأسعار لـ٥٠ مل (الأنفوشي ٣٠ مل). الدفع كاش في الدكانة، أو تحويل قبل الشحن.</p>
+          <p class="card__notes">برغموت ومسك أبيض · ٥٠ مل</p>
+          <div class="card__foot"><b data-price="740">740 ج.م</b>
+            <button class="add" type="button" data-name="ستانلي">اطلب</button></div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card__pic"><img src="img/hero.webp" alt="كورنيش" width="1300" height="900" loading="lazy"></div>
+        <div class="card__body">
+          <h3>كورنيش</h3>
+          <p class="card__notes">عنبر وصندل · ٥٠ مل</p>
+          <div class="card__foot"><b data-price="1250">1250 ج.م</b>
+            <button class="add" type="button" data-name="كورنيش">اطلب</button></div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card__pic"><img src="img/bottles.webp" alt="عينة تلات تركيبات" width="1300" height="900" loading="lazy"></div>
+        <div class="card__body">
+          <h3>عينة تلات تركيبات</h3>
+          <p class="card__notes">٣ عينات ٣ مل تختارهم بنفسك</p>
+          <div class="card__foot"><b data-price="150">150 ج.م</b>
+            <button class="add" type="button" data-name="عينة تلات تركيبات">اطلب</button></div>
+        </div>
+      </li>
+    </ul>
+    <p class="mix__note rv" id="mixNote">التعبئة في نفس اليوم، ومكتوب على القنينة اسم التركيبة وتاريخ الخلط.</p>
+    <div id="offers" hidden></div>
+  </section>
+
+  <section class="sec wrap" id="make">
+    <div class="head rv">
+      <p class="kick">على الطلب</p>
+      <h2 id="makeTitle">اعمل عطرك</h2>
+      <p class="lead" id="makeSub">أربع خطوات، وبتحصل على قنينة باسمك.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><b>01</b><div><h3 id="make1N">تختار العائلة</h3><p id="make1D">شرقي، حمضي، أو خشبي. بنسيبك تشم تلات عينات قبل ما تقرر.</p></div></div>
+      <div class="step rv"><b>02</b><div><h3 id="make2N">تختار الشدة</h3><p id="make2D">خفيف للنهار، أو تقيل للمسا. الشدة بتتظبط بنسبة الزيت.</p></div></div>
+      <div class="step rv"><b>03</b><div><h3 id="make3N">بنخلط قدامك</h3><p id="make3D">الخلط في المحل، في قنينة زجاج ومكتوب عليها التاريخ.</p></div></div>
+      <div class="step rv"><b>04</b><div><h3 id="make4N">تاخده معاك</h3><p id="make4D">بعد ٢٠ دقيقة العطر بيستقر. القنينة ٥٠ مل بتكفي ٤ شهور.</p></div></div>
     </div>
   </section>
 
-  <section id="talab" class="stage stage--center" data-stage="4">
-    <div class="panel panel--order">
-      <p class="num">٠٤</p>
-      <h2>الطلب والتوصيل.</h2>
-      <p class="lede">بتبعت رسالة على واتساب فيها اسم العطر وعنوانك. بنرد عليك في نفس اليوم، والقنينة بتتجهز وتتبعت مع مندوب.</p>
-      <a id="wa-main" class="cta" href="#">
-        <span class="cta-ic" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.69 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34.99 2.5c.12.17 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        </span>
-        <span class="cta-txt"><b>كلّمنا على واتساب</b><span id="wa-num">٠١٠٠ ٠٠٠٠ ٠٠٠٠</span></span>
-      </a>
-      <div class="info">
-        <div>
-          <h3>الدكانة</h3>
-          <p>شارع النبي دانيال، العطارين، الإسكندرية</p>
+  <section class="sec wrap" id="shop">
+    <div class="shop">
+      <div class="shop__pic rv"><img src="img/vintage.webp" alt="قنينة عنبر قديمة بسدادة" width="1300" height="1180" loading="lazy"></div>
+      <div class="rv">
+        <p class="kick">من ١٩٤٧</p>
+        <h2 id="shopTitle" style="margin:10px 0 10px">المحل</h2>
+        <p class="lead" id="shopText">من ١٩٤٧، تلات أجيال في نفس المحل في شارع النبي دانيال. بنستورد الزيوت ونخلطها عندنا، وبنعبّي قنينتك لو جبتها معاك.</p>
+        <div class="spec">
+          <div><b id="shopA1">العنوان</b><span id="shopV1">٤١ شارع النبي دانيال، العطارين، الإسكندرية</span></div>
+          <div><b id="shopA2">المواعيد</b><span id="shopV2">١٠ ص – ١٠ م، الجمعة من ٢ م</span></div>
+          <div><b id="shopA3">تعبئة قنينتك</b><span id="shopV3">٢٢٠ ج.م لأي قنينة لحد ٥٠ مل</span></div>
+          <div><b id="shopA4">الدفع</b><span id="shopV4">كاش وإنستاباي</span></div>
         </div>
-        <div>
-          <h3>المواعيد</h3>
-          <p>السبت – الخميس، ١١ الصبح – ٨ بالليل</p>
-        </div>
-        <div>
-          <h3>الدفع</h3>
-          <p>كاش في الدكانة، أو تحويل قبل الشحن</p>
-        </div>
+        <p id="shipLine" style="margin-top:12px;font-size:12.5px;color:var(--muted)"></p>
       </div>
     </div>
-    <footer class="foot">
-      <span>عطّار <span class="dot">·</span> محل عطور من ١٩٤٧</span>
-      <span>شارع النبي دانيال <span class="dot">·</span> العطارين <span class="dot">·</span> الإسكندرية</span>
-      <span>© ٢٠٢٦</span>
-    </footer>
   </section>
 
+  <section class="sec wrap">
+    <div class="stats rv">
+      <div><b data-count="78">٠</b><span id="stat1">سنة في نفس المحل</span></div>
+      <div><b data-count="4">٠</b><span id="stat2">مكونات أساسية</span></div>
+      <div><b data-count="50">٠</b><span id="stat3">مل في القنينة</span></div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <div class="wrap ft__in">
+      <div>
+        <div class="ft__brand" id="ftBrand">عطّار</div>
+        <p id="ftTag">عطور بتتعمل على الطلب من ١٩٤٧. العطارين، الإسكندرية.</p>
+        <p id="ftNote" style="margin-top:6px">الأسعار للقنينة ٥٠ مل. العينات ٣ مل.</p>
+      </div>
+      <div>
+        <p><b>العنوان</b></p>
+        <p>٤١ شارع النبي دانيال، العطارين، الإسكندرية</p>
+        <a class="tel" href="tel:+201000000000">0100 000 0000</a>
+      </div>
+      <div><a class="ft__wa" id="ftWa" href="https://wa.me/201000000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B7%D9%91%D8%A7%D8%B1.">اطلب على واتساب</a></div>
+    </div>
+  </footer>
 </main>
 
-<script>window.__errs=[];addEventListener("error",function(e){window.__errs.push(String((e.error&&e.error.stack)||e.message||e.error))});addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</script>
+<div class="dock"><a id="dockCta" href="https://wa.me/201000000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B7%D9%91%D8%A7%D8%B1.">اطلب عينة</a></div>
+
+<script src="cloud.js?v=4"></script>
 <script>
-  /* الـ3D بيتحمّل بعد ما الصفحة تخلص تحميل، عشان أول شاشة تطلع بسرعة */
-  addEventListener('load', function () {
-    var s = document.createElement('script');
-    s.type = 'module'; s.src = 'app.js?v=37';
-    document.body.appendChild(s);
-  });
-</script>
-<script>
-  /* تصفير الكاش القديم مرة واحدة، وبعدين شيل الـservice worker */
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (rs) {
-      rs.forEach(function (r) { r.unregister(); });
-    }).catch(function () {});
-  }
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var m = (window.RimzoCloud && window.RimzoCloud.model) || {};
+  var WA = String((m.settings && m.settings.whatsapp) || '201000000000').replace(/\D/g,'');
+  function arN(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  if (window.__RimzoList) { try { window.__RimzoList(); } catch(e){} }
+
+  var offers=(m.offers||[]).filter(function(o){return o&&o.title&&!o.deleted;});
+  var ob=document.getElementById('offers');
+  if(ob&&offers.length){ ob.hidden=false;
+    offers.forEach(function(o){ var d=document.createElement('div'); d.className='offer';
+      var b=document.createElement('b'); b.textContent=o.title; d.appendChild(b);
+      if(o.desc){var p=document.createElement('p'); p.textContent=o.desc; d.appendChild(p);}
+      ob.appendChild(d); }); }
+
+  var sh=m.shipping||{}, sl=document.getElementById('shipLine');
+  if(sl){var parts=[]; if(sh.cost!==undefined&&sh.cost!==''&&sh.cost!==null)parts.push('التوصيل '+arN(sh.cost)+' ج.م');
+    if(sh.freeOver)parts.push('مجاني فوق '+arN(sh.freeOver)+' ج.م'); if(sh.note)parts.push(sh.note); sl.textContent=parts.join(' · ');}
+
+  var cards=document.getElementById('cards');
+  if(cards)cards.addEventListener('click',function(e){var b=e.target.closest('button.add'); if(!b)return;
+    var name=b.getAttribute('data-name')||'', li=b.closest('li'), pr=li?li.querySelector('b[data-price]'):null,
+    pv=pr?pr.getAttribute('data-price'):'';
+    var t='سلام، عايز أطلب '+name+(pv?' — '+pv+' ج.م':'')+' من عطّار.';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');});
+
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)||reduce){rvs.forEach(function(el){el.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    rvs.forEach(function(el,i){el.style.transitionDelay=Math.min(i%4,3)*65+'ms';io.observe(el);});}
+
+  var stats=[].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){var t=+el.getAttribute('data-count'); if(reduce){el.textContent=arN(t);return;} var t0=0;
+    function s(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);el.textContent=arN(Math.round(t*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(s);} requestAnimationFrame(s);}
+  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){run(en.target);io2.unobserve(en.target);}});},{threshold:.4});stats.forEach(function(el){io2.observe(el);});}
+  else stats.forEach(run);
+
+  var hi=document.getElementById('heroImg');
+  if(hi&&!reduce){var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){
+    var y=window.scrollY||0; if(y<800)hi.style.transform='translate3d(0,'+(y*0.06).toFixed(2)+'px,0)'; tk=false;});},{passive:true});}
+
+  var bar=document.getElementById('bar');
+  function onScroll(){bar.classList.toggle('on',(window.scrollY||0)>20);}
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+})();
 </script>
 </body>
 </html>
