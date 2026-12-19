@@ -19,50 +19,153 @@
 <meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-attar/og.jpg">
 <link rel="stylesheet" href="fonts.css?v=35">
 <link rel="stylesheet" href="style.css?v=35">
-<style id="v2">
-/* ===== طبقة ستايل v2 — سينمائي غامق + ذهبي، البطل صورة والعنوان فوقها ===== */
+<style id="v3">
+/* ===== v3 — سينمائي غامق + ذهبي. الهيرو صورة فوتوغرافية حقيقية والعنوان والزرار فوقها ===== */
 :root{
   --v2-bg:#080606; --v2-ink:#F6EFE3; --v2-dim:#B7A98F;
   --v2-gold:#C8A96A; --v2-hair:rgba(200,169,106,.24);
+  --hdr:58px;
 }
 body{background:var(--v2-bg); color:var(--v2-ink)}
 
-/* البطل: قنينة كبيرة عايمة في النص، الكانفس وراها */
-.fallback{opacity:1}
-body.gl-ready .fallback{opacity:0}
-.no-webgl .fallback{opacity:1 !important}
-.fb-glow{
-  width:min(120vw,860px) !important; height:min(120vw,860px) !important;
-  top:18% !important;
-  background:radial-gradient(circle,rgba(226,168,104,.42) 0%,rgba(226,168,104,0) 64%) !important;
+/* الهيدر عايم فوق الصورة */
+.top{
+  position:fixed; inset-inline:0; top:0; z-index:40;
+  background:linear-gradient(to bottom,rgba(8,6,6,.88),rgba(8,6,6,.42) 55%,rgba(8,6,6,0));
+  border:0; padding:15px 20px; backdrop-filter:none;
 }
-.fb-bottle{
-  display:flex !important;
-  top:14% !important;
-  width:min(56vw,300px) !important;
-  animation:v2float 7s ease-in-out infinite !important;
-  filter:drop-shadow(0 40px 80px rgba(0,0,0,.65));
+.brand .mark{font-weight:800; font-size:19px; letter-spacing:.01em}
+.brand .yr{color:var(--v2-gold); font-size:11px; letter-spacing:.16em}
+.nav{gap:20px; font-size:12.5px; color:#D8C9B0}
+.nav a{color:inherit; text-decoration:none; padding-bottom:2px; border-bottom:1px solid transparent; transition:color .25s,border-color .25s}
+.nav a:hover{color:var(--v2-gold); border-color:var(--v2-gold)}
+@media(max-width:560px){ .nav{display:none} }
+
+/* ============ الهيرو ============ */
+#hero.stage{
+  position:relative; display:flex !important; flex-direction:column;
+  justify-content:flex-end !important; align-items:stretch !important;
+  height:100svh !important; min-height:100svh; padding:0 !important;
+  overflow:hidden; isolation:isolate;
 }
-@keyframes v2float{
-  0%,100%{transform:translateX(-50%) translateY(0)}
-  50%{transform:translateX(-50%) translateY(-18px)}
+.v2-hero-media{position:absolute; inset:0; z-index:0; overflow:hidden; background:#0B0908}
+.v2-hero-media img{
+  width:100%; height:100%; object-fit:cover; object-position:center 34%; display:block;
+  filter:brightness(1.16) contrast(1.06) saturate(1.04);
+  transform:scale(1.06); animation:v2ken 28s ease-in-out infinite alternate;
 }
+@keyframes v2ken{
+  from{transform:scale(1.06) translate3d(0,0,0)}
+  to{transform:scale(1.13) translate3d(0,-1.6%,0)}
+}
+.v2-hero-media::after{
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to top, rgba(8,6,6,.975) 0%, rgba(8,6,6,.94) 16%, rgba(8,6,6,.72) 30%, rgba(8,6,6,.34) 44%, rgba(8,6,6,.10) 58%, rgba(8,6,6,.14) 72%, rgba(8,6,6,.52) 88%, rgba(8,6,6,.8) 100%),
+    radial-gradient(80% 50% at 66% 36%, rgba(200,169,106,.18), rgba(200,169,106,0) 68%);
+}
+/* نويز خفيف */
+.v2-grain{
+  position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.085; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+#hero .panel--hero{
+  position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto;
+  background:none !important; border:0 !important; box-shadow:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  padding:0 22px max(26px,5svh) !important;
+}
+#hero .panel--hero::before{display:none}
+#hero .kicker{
+  color:var(--v2-gold); font-size:11.5px; letter-spacing:.22em; margin:0 0 14px; font-weight:700;
+  display:inline-flex; align-items:center; gap:10px;
+}
+#hero .kicker::before{content:''; width:26px; height:1px; background:var(--v2-gold); opacity:.7}
+#hero h1{
+  font-size:clamp(44px,10.6vw,112px); line-height:1.04; font-weight:800; letter-spacing:-.02em;
+  margin:0 0 18px; color:#FCF7EE; text-shadow:0 4px 44px rgba(0,0,0,.6);
+}
+#hero h1 .em{color:var(--v2-gold); font-style:normal; display:inline-block}
+#hero .lede{display:none}
+.v2-hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+.v2-hero-ghost{
+  display:inline-flex; align-items:center; min-height:56px; padding:0 22px; border-radius:999px;
+  border:1px solid rgba(200,169,106,.5); color:#EADCC2; text-decoration:none; font-weight:700; font-size:14.5px;
+  background:rgba(8,6,6,.3); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  transition:background .25s,color .25s,transform .25s;
+}
+.v2-hero-ghost:hover{background:rgba(200,169,106,.16); color:#FCF7EE; transform:translateY(-2px)}
+.v2-hero-cta{
+  display:inline-flex; align-items:center; gap:13px; min-height:56px; padding:13px 24px; line-height:1.2;
+  border-radius:999px; background:var(--v2-gold); color:#0A0807; font-weight:800; font-size:15.5px;
+  text-decoration:none; box-shadow:0 20px 54px rgba(200,169,106,.3), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s;
+}
+.v2-hero-cta:hover{transform:translateY(-2px); box-shadow:0 26px 64px rgba(200,169,106,.42), inset 0 1px 0 rgba(255,255,255,.5)}
+.v2-hero-cta .cta-ic{display:inline-flex}
+.v2-hero-cta .cta-txt{display:flex; flex-direction:column; line-height:1.3; text-align:start}
+.v2-hero-cta .cta-txt span{font-size:12px; font-weight:800; color:#3A2A0E}
+/* قسم «من ١٩٤٧» بعد الهيرو */
+.v2-intro{
+  position:relative; z-index:5;
+  padding:clamp(46px,6.5vw,86px) 22px;
+  border-bottom:1px solid var(--v2-hair);
+  background:linear-gradient(180deg,#080606 0%,#0B0908 60%,#080606 100%);
+}
+.v2-intro__in{max-width:1180px; margin:0 auto}
+.v2-intro__yr{
+  display:flex; align-items:center; gap:14px; margin:0 0 20px;
+  color:var(--v2-gold); font-size:11.5px; letter-spacing:.26em; font-weight:700;
+}
+.v2-intro__yr::after{content:''; flex:1; height:1px; background:linear-gradient(270deg,rgba(200,169,106,.45),transparent)}
+.v2-intro .lede{max-width:66ch; margin:0 0 26px; color:#C9BAA2; font-size:clamp(15px,1.7vw,18px); line-height:1.95}
+.v2-intro .stats{
+  display:flex; flex-wrap:wrap; gap:0; margin:0; padding:20px 0 0; border-top:1px solid var(--v2-hair);
+}
+.v2-intro .stats li{
+  display:flex; align-items:baseline; gap:9px; padding-inline-end:26px; margin-inline-end:26px;
+  border-inline-end:1px solid rgba(200,169,106,.2);
+}
+.v2-intro .stats li:last-child{border-inline-end:0; margin-inline-end:0; padding-inline-end:0}
+.v2-intro .stats b{font-size:clamp(20px,2.6vw,26px); color:var(--v2-gold); line-height:1; font-weight:800}
+.v2-intro .stats span{font-size:12px; color:#A99B84}
+/* إطار ذهبي رفيع جوه الهيرو */
+#hero::before{
+  content:''; position:absolute; inset:12px; z-index:3; pointer-events:none;
+  border:1px solid rgba(200,169,106,.22); border-radius:2px;
+}
+.v2-hero-cap{
+  position:absolute; z-index:3; left:26px; top:50%;
+  transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl;
+  color:rgba(200,169,106,.75); font-size:10.5px; letter-spacing:.28em; font-weight:700;
+  pointer-events:none;
+}
+@media(max-width:900px){ .v2-hero-cap{display:none} }
+@media(min-width:901px){
+  .v2-hero-media img{object-position:center center}
+  .v2-hero-media::after{
+    background:
+      linear-gradient(to top, rgba(8,6,6,.94) 0%, rgba(8,6,6,.66) 20%, rgba(8,6,6,.18) 46%, rgba(8,6,6,0) 68%, rgba(8,6,6,.38) 100%),
+      linear-gradient(to left, rgba(8,6,6,.78) 0%, rgba(8,6,6,.34) 34%, rgba(8,6,6,0) 60%);
+  }
+  #hero .panel--hero{padding-inline-end:clamp(28px,5vw,80px)}
+  #hero h1{font-size:clamp(52px,7.4vw,96px)}
+}
+/* سهم نزول رفيع */
+.v2-scroll{
+  position:absolute; inset-inline-start:50%; bottom:0; z-index:3; width:1px; height:46px;
+  background:linear-gradient(to bottom,rgba(200,169,106,0),rgba(200,169,106,.9));
+  transform:translateX(-50%); animation:v2drop 2.6s ease-in-out infinite;
+}
+@keyframes v2drop{0%{opacity:.15;transform:translateX(-50%) translateY(-10px)}45%{opacity:1}100%{opacity:.15;transform:translateX(-50%) translateY(8px)}}
 
-
-/* صقل القنينة (fallback) */
-.fb-bottle{width:min(46vw,250px) !important}
-.fb-cap{height:34px !important; border-radius:9px 9px 4px 4px !important; background:linear-gradient(180deg,#E9C08A,#B57A3F 62%,#6E4523) !important; box-shadow:0 0 26px rgba(233,192,138,.4) !important}
-.fb-neck{height:16px !important; background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.05)) !important}
-.fb-body{border-radius:20px 20px 14px 14px !important; background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 46%,rgba(0,0,0,.45)) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important}
-.fb-liquid{background:linear-gradient(180deg,#B4722F,#7C4418) !important; box-shadow:inset 0 10px 24px rgba(255,190,120,.25) !important}
-.fb-label{color:#F6EFE3 !important; letter-spacing:.08em !important; font-weight:700 !important}
-
-/* شريط ماركي تحت الهيدر */
+/* شريط ماركي بعد الهيرو */
 .v2-marquee{
   position:relative; z-index:6; overflow:hidden;
   border-block:1px solid var(--v2-hair);
-  background:rgba(8,6,6,.55); backdrop-filter:blur(10px);
-  padding:10px 0;
+  background:rgba(8,6,6,.92);
+  padding:11px 0;
 }
 .v2-marquee__track{
   display:inline-flex; gap:44px; white-space:nowrap;
@@ -72,20 +175,7 @@ body.gl-ready .fallback{opacity:0}
 .v2-marquee__track span{opacity:.85}
 @keyframes v2slide{to{transform:translateX(-50%)}}
 
-/* الهيدر */
-.top{
-  position:sticky; top:0; z-index:40;
-  background:rgba(8,6,6,.72); backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--v2-hair);
-  padding:14px 20px;
-}
-.brand .mark{font-weight:800; font-size:19px}
-.brand .yr{color:var(--v2-gold); font-size:11px; letter-spacing:.16em}
-.nav{gap:20px; font-size:12.5px; color:var(--v2-dim)}
-.nav a{color:inherit; text-decoration:none}
-.nav a:hover{color:var(--v2-gold)}
-
-/* الأقسام: كل قسم شاشة، والمحتوى فوق البطل */
+/* ============ بقية الأقسام ============ */
 .stage{
   position:relative; z-index:5;
   min-height:100svh; height:auto !important;
@@ -95,12 +185,17 @@ body.gl-ready .fallback{opacity:0}
 }
 .stage--center,.stage--left,.stage--right{justify-content:center !important}
 .panel{
+  position:relative;
   width:100%; max-width:1120px; margin-inline:auto;
-  background:linear-gradient(180deg,rgba(12,9,7,.82),rgba(8,6,6,.94));
+  background:linear-gradient(180deg,rgba(14,11,8,.86),rgba(8,6,6,.95));
   border:1px solid var(--v2-hair); border-radius:28px;
   padding:clamp(22px,3.4vw,44px);
   backdrop-filter:blur(18px);
-  box-shadow:0 40px 120px rgba(0,0,0,.6);
+  box-shadow:inset 0 1px 0 rgba(200,169,106,.18), 0 40px 120px rgba(0,0,0,.62);
+}
+.panel::before{
+  content:''; position:absolute; inset-inline:14%; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,169,106,.6),transparent);
 }
 .kicker,.num{color:var(--v2-gold); font-size:11px; letter-spacing:.2em; margin:0 0 16px; font-weight:600}
 h1{font-size:clamp(40px,9.4vw,104px); line-height:.98; font-weight:800; margin:0 0 18px; letter-spacing:-.01em}
@@ -124,10 +219,14 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
 .shelf{display:grid; grid-template-columns:1fr; gap:14px; margin:22px 0 8px}
 @media(min-width:760px){.shelf{grid-template-columns:repeat(3,1fr)}}
 .item{
-  display:flex; flex-direction:column; gap:8px; padding:22px 20px;
+  position:relative; display:flex; flex-direction:column; gap:8px; padding:22px 20px;
   border:1px solid var(--v2-hair); border-radius:22px;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  background:linear-gradient(160deg,rgba(200,169,106,.09),rgba(255,255,255,.02) 38%,rgba(255,255,255,.012));
   transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+}
+.item::after{
+  content:''; position:absolute; inset-inline:18%; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,169,106,.55),transparent);
 }
 .item:hover{transform:translateY(-6px); border-color:rgba(200,169,106,.55); box-shadow:0 26px 64px rgba(0,0,0,.6)}
 .i-n{margin:0; color:var(--v2-gold); font-size:11px; letter-spacing:.2em}
@@ -151,6 +250,8 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
 .fine{margin-top:14px; color:var(--v2-dim); font-size:12px}
 .hint{display:none !important}
 .skip{position:absolute; inset-inline-start:-9999px}
+/* أي أثر للنسخة القديمة */
+#gl,.fallback{display:none !important}
 
 @keyframes v2rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){
@@ -158,7 +259,8 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
   .shelf .item{animation:v2rise .8s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 10% cover 28%}
 }
 @media (prefers-reduced-motion:reduce){
-  .panel > *, .shelf .item, .fb-bottle, .v2-marquee__track{animation:none !important}
+  .panel > *, .shelf .item, .v2-marquee__track, .v2-hero-media img, .v2-scroll{animation:none !important}
+  .v2-hero-media img{transform:scale(1.06)}
   html{scroll-behavior:auto}
 }
 
@@ -167,8 +269,6 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
 <body data-wa="201000000000">
 
 <a class="skip" href="#wasfa">تخطَّ إلى المحتوى</a>
-
-<canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="fallback" aria-hidden="true">
   <div class="fb-glow"></div>
@@ -180,31 +280,55 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
 </div>
 
 <header class="top">
-  <a class="brand" href="#hero"><span class="mark">عطّار</span><span class="yr">١٩٤٧</span></a>
+  <a class="brand" href="#hero"><span class="mark" id="brand">عطّار</span><span class="yr">١٩٤٧</span></a>
   <nav class="nav" aria-label="تنقل">
-    <a href="#wasfa">المكوّنات</a>
-    <a href="#tabaqat">المراحل</a>
-    <a href="#raf">العطور</a>
+    <a id="navMix" href="#wasfa">المكوّنات</a>
+    <a id="navMake" href="#tabaqat">المراحل</a>
+    <a id="navShop" href="#raf">العطور</a>
     <a href="#talab">الطلب</a>
   </nav>
 </header>
 
-<div class="v2-marquee" aria-hidden="true"><div class="v2-marquee__track"><span>عطور إسكندرية</span><span>·</span><span>من ١٩٤٧</span><span>·</span><span>تركيبة على الطلب</span><span>·</span><span>قنينة في نفس اليوم</span><span>·</span><span>عطور إسكندرية</span><span>·</span><span>من ١٩٤٧</span><span>·</span><span>تركيبة على الطلب</span><span>·</span><span>قنينة في نفس اليوم</span><span>·</span></div></div>
 <main>
 
   <section id="hero" class="stage stage--hero" data-stage="0">
+    <!-- صورة الهيرو: Viktoriia Kondratiuk / Pexels — ترخيص Pexels المجاني -->
+    <div class="v2-hero-media" aria-hidden="true">
+      <picture>
+        <source media="(min-width:901px)" srcset="hero-d.jpg">
+        <img src="hero.jpg" srcset="hero-800.jpg 800w, hero.jpg 2000w" sizes="100vw" alt="" width="2000" height="3000" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="v2-grain" aria-hidden="true"></div>
+    <span class="v2-hero-cap" aria-hidden="true">قنينة العطّارين · ٥٠ مل · خلط قدامك</span>
     <div class="panel panel--hero">
-      <p class="kicker">من ١٩٤٧ <span class="dot">·</span> العطارين، الإسكندرية</p>
-      <h1>عطور إسكندرية<br><span class="em">من ١٩٤٧.</span></h1>
-      <p class="lede">محل عطور في شارع النبي دانيال، بنعمل العطر على الطلب من أربع مكونات. تختار تركيبة جاهزة من التلاتة اللي على الرف، أو تعمل تركيبتك بنفسك. بنعبّي القنينة قدامك في نفس اليوم.</p>
+      <p class="kicker" id="heroKicker">من ١٩٤٧ · العطارين، الإسكندرية</p>
+      <h1><span id="heroTitle1">عطور إسكندرية</span><br><span class="em" id="heroTitle2">من ١٩٤٧.</span></h1>
+      <div class="v2-hero-actions">
+        <a id="wa-hero" class="cta v2-hero-cta" href="#">
+          <span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.69 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34.99 2.5c.12.17 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+          <span class="cta-txt"><b id="heroBtn1">اطلب على واتساب</b><span>بنرد عليك في نفس اليوم</span></span>
+        </a>
+        <a id="heroBtn2" class="v2-hero-ghost" href="#raf">شوف التركيبات</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true"><span>انزل تحت</span><i></i></p>
+    <span class="v2-scroll" aria-hidden="true"></span>
+  </section>
+
+  <section class="v2-intro" aria-labelledby="heroLead">
+    <div class="v2-intro__in">
+      <p class="v2-intro__yr">من ١٩٤٧</p>
+      <p class="lede" id="heroLead">محل عطور في شارع النبي دانيال، بنعمل العطر على الطلب من أربع مكونات. تختار تركيبة جاهزة من التلاتة اللي على الرف، أو تعمل تركيبتك بنفسك. بنعبّي القنينة قدامك في نفس اليوم.</p>
       <ul class="stats">
         <li><b>١٩٤٧</b><span>سنة الفتح</span></li>
         <li><b>٣</b><span>عطور جاهزة</span></li>
         <li><b>٤</b><span>مكونات أساسية</span></li>
       </ul>
     </div>
-    <p class="hint" aria-hidden="true"><span>انزل تحت</span><i></i></p>
   </section>
+
+  <div class="v2-marquee" aria-hidden="true"><div class="v2-marquee__track"><span>عطور إسكندرية</span><span>·</span><span>من ١٩٤٧</span><span>·</span><span>تركيبة على الطلب</span><span>·</span><span>قنينة في نفس اليوم</span><span>·</span><span>عطور إسكندرية</span><span>·</span><span>من ١٩٤٧</span><span>·</span><span>تركيبة على الطلب</span><span>·</span><span>قنينة في نفس اليوم</span><span>·</span></div></div>
 
   <section id="wasfa" class="stage stage--right" data-stage="1">
     <div class="panel">
@@ -302,14 +426,7 @@ h3{font-size:clamp(16px,2.2vw,21px); font-weight:700; margin:0 0 6px}
 </main>
 
 <script>window.__errs=[];addEventListener("error",function(e){window.__errs.push(String((e.error&&e.error.stack)||e.message||e.error))});addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</script>
-<script>
-  /* الـ3D بيتحمّل بعد ما الصفحة تخلص تحميل، عشان أول شاشة تطلع بسرعة */
-  addEventListener('load', function () {
-    var s = document.createElement('script');
-    s.type = 'module'; s.src = 'app.js?v=37';
-    document.body.appendChild(s);
-  });
-</script>
+<script src="wa.js?v=1"></script>
 <script>
   /* تصفير الكاش القديم مرة واحدة، وبعدين شيل الـservice worker */
   if ('serviceWorker' in navigator) {
