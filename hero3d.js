@@ -17,112 +17,182 @@ function boot() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = sceneName === 'nour' ? 1.2 : 1.45;
+  renderer.toneMappingExposure = sceneName === 'nour' ? 1.05 : 1.15;
 
   const scene = new THREE.Scene();
   const warm = sceneName !== 'nour';
-  scene.background = new THREE.Color(warm ? 0x0a0806 : 0xf6f1e9);
-  scene.fog = null;
+  scene.background = new THREE.Color(warm ? 0x070605 : 0xf6f1e9);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 1.35, 5.5);
+  camera.position.set(0, 1.35, 6.0);
   camera.lookAt(0, 1.05, 0);
 
-  /* بيئة إضاءة من مشهد صغير → PMREM */
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(warm ? 0x2a2118 : 0xf2ece2);
-  function panel(w, h, color, intensity, x, y, z, ry) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
-    m.material.color.multiplyScalar(intensity);
-    m.position.set(x, y, z); m.rotation.y = ry || 0; envScene.add(m);
+  pmrem.compileEquirectangularShader();
+
+  /* بيئة مؤقتة من مشهد بانلات — تتحل محل الصورة أول ما تحمّل */
+  function panelEnv() {
+    const s = new THREE.Scene();
+    s.background = new THREE.Color(warm ? 0x1b1510 : 0xf2ece2);
+    function panel(w, h, color, intensity, x, y, z, ry) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+      m.material.color.multiplyScalar(intensity);
+      m.position.set(x, y, z); m.rotation.y = ry || 0; s.add(m);
+    }
+    if (warm) {
+      panel(6, 6, 0xffe6c0, 3.0, -3.0, 2.4, 1.4, Math.PI / 2);
+      panel(5, 5, 0x8fa8e0, 1.6, 3.2, 2.0, -1.2, -Math.PI / 2);
+      panel(9, 9, 0xfff4e4, 1.8, 0, 5.2, 0, 0);
+      panel(7, 7, 0xffffff, 1.6, 0, 1.4, 4.6, Math.PI);
+    } else {
+      panel(7, 6, 0xffffff, 2.6, -3.0, 3.0, 2.0, Math.PI / 2);
+      panel(6, 6, 0x9fb0ad, 1.2, 3.2, 2.4, -1.5, -Math.PI / 2);
+      panel(9, 9, 0xffffff, 2.2, 0, 5.5, 0, 0);
+    }
+    return pmrem.fromScene(s, 0.04).texture;
   }
-  if (warm) {
-    panel(6, 6, 0xffe6c0, 4.2, -3.0, 2.4, 1.4, Math.PI / 2);
-    panel(5, 5, 0x8fa8e0, 2.0, 3.2, 2.0, -1.2, -Math.PI / 2);
-    panel(9, 9, 0xfff4e4, 2.6, 0, 5.2, 0, 0);
-    panel(7, 7, 0xffffff, 2.2, 0, 1.4, 4.6, Math.PI);
-    panel(9, 9, 0x1a120c, 1.0, 0, -3.2, 0, 0);
-  } else {
-    panel(7, 6, 0xffffff, 3.0, -3.0, 3.0, 2.0, Math.PI / 2);
-    panel(6, 6, 0x9fb0ad, 1.2, 3.2, 2.4, -1.5, -Math.PI / 2);
-    panel(6, 6, 0x3a4442, 0.9, 0, 1.2, -3.6, 0);
-    panel(9, 9, 0xffffff, 2.2, 0, 5.5, 0, 0);
-    panel(9, 9, 0xcbbfae, 0.9, 0, -3.0, 0, 0);
-  }
-  const env = pmrem.fromScene(envScene, 0.04).texture;
-  scene.environment = env;
+  scene.environment = panelEnv();
+
+  /* HDRI حقيقي (Poly Haven — CC0) محلي في الريبو */
+  const envFile = sceneName === 'nour' ? 'env/studio-bright-1k.jpg' : 'env/studio-1k.jpg';
+  new THREE.TextureLoader().load(envFile, (tex) => {
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const env = pmrem.fromEquirectangular(tex).texture;
+    scene.environment = env;
+    tex.dispose();
+    glassMat && (glassMat.envMap = env);
+    chromeMat && (chromeMat.envMap = env);
+    renderer.render(scene, camera);
+  }, undefined, () => {});
 
   const group = new THREE.Group();
   scene.add(group);
 
-  if (warm) {
-    /* قنينة عطر: بروفايل + Lathe */
-    const pts = [
-      [0.00, 0.00], [0.34, 0.005], [0.50, 0.05], [0.545, 0.16], [0.55, 0.62],
-      [0.545, 1.05], [0.50, 1.32], [0.36, 1.47], [0.215, 1.55], [0.185, 1.62],
-      [0.175, 1.80], [0.195, 1.86], [0.20, 1.90]
-    ].map(p => new THREE.Vector2(p[0], p[1]));
-    const glass = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.55,
-      ior: 1.52, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 3.2,
-      transparent: false, side: THREE.DoubleSide, attenuationColor: new THREE.Color(0xf6e2c0), attenuationDistance: 0.45
-    });
-    const bottle = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), glass);
-    group.add(bottle);
+  let glassMat = null, chromeMat = null, labelMesh = null;
 
-    /* السايل: بروفايل أصغر جوه القنينة */
-    const inner = [
-      [0.00, 0.02], [0.30, 0.03], [0.46, 0.08], [0.505, 0.18], [0.51, 0.60],
-      [0.505, 1.00], [0.47, 1.22], [0.00, 1.24]
+  if (warm) {
+    /* ===== قنينة عطر ===== */
+    const prof = [
+      [0.00, 0.000], [0.30, 0.004], [0.44, 0.030], [0.500, 0.085],
+      [0.520, 0.180], [0.524, 0.560], [0.520, 0.930], [0.500, 1.115],
+      [0.455, 1.245], [0.380, 1.330], [0.290, 1.383], [0.222, 1.408],
+      [0.196, 1.430], [0.190, 1.520], [0.196, 1.640], [0.212, 1.672],
+      [0.222, 1.700]
+    ];
+    const toV = (a) => a.map(p => new THREE.Vector2(p[0], p[1]));
+
+    glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1,
+      thickness: 0.55, ior: 1.52, clearcoat: 1, clearcoatRoughness: 0.02,
+      envMapIntensity: 1.35, transparent: false, side: THREE.FrontSide,
+      attenuationColor: new THREE.Color(0xfbe8c8), attenuationDistance: 2.2,
+      specularIntensity: 1
+    });
+    /* السطح الخارجي */
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(toV(prof), 96), glassMat));
+    /* السطح الداخلي (سماكة الزجاج) — بروفايل أصغر بـ0.028 ونورمال مقلوب */
+    const inner = prof.map(([x, y]) => new THREE.Vector2(Math.max(0, x - 0.028), y + (y < 0.02 ? 0.03 : 0)));
+    const innerGeo = new THREE.LatheGeometry(inner, 96);
+    const innerMat = glassMat.clone();
+    innerMat.side = THREE.BackSide;
+    innerMat.thickness = 0.1;
+    innerMat.attenuationDistance = 6;
+    innerMat.color = new THREE.Color(0xffffff);
+    group.add(new THREE.Mesh(innerGeo, innerMat));
+
+    /* السايل العنبري */
+    const jp = [
+      [0.00, 0.035], [0.275, 0.038], [0.410, 0.062], [0.468, 0.110],
+      [0.487, 0.190], [0.490, 0.520], [0.488, 0.760], [0.484, 0.792],
+      [0.430, 0.800], [0.300, 0.792], [0.150, 0.784], [0.000, 0.780]
     ].map(p => new THREE.Vector2(p[0], p[1]));
-    const juice = new THREE.Mesh(new THREE.LatheGeometry(inner, 48), new THREE.MeshPhysicalMaterial({
-      color: 0x6b3108, metalness: 0.05, roughness: 0.45, transmission: 0, thickness: 1.2,
-      ior: 1.42, envMapIntensity: 0.7
-    }));
+    const juiceMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe08a1c, metalness: 0.0, roughness: 0.2, transmission: 0,
+      thickness: 0.9, ior: 1.44, envMapIntensity: 1.6,
+      emissive: new THREE.Color(0xb4570a), emissiveIntensity: 2.2,
+      clearcoat: 0.4, clearcoatRoughness: 0.2
+    });
+    const juice = new THREE.Mesh(new THREE.LatheGeometry(jp, 80), juiceMat);
     group.add(juice);
 
-    /* الغطا */
-    const capMat = new THREE.MeshStandardMaterial({ color: 0x2b211a, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.1 });
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.225, 0.30, 48), capMat);
-    cap.position.y = 2.05; group.add(cap);
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.06, 48), new THREE.MeshStandardMaterial({ color: 0xc8a96a, metalness: 0.95, roughness: 0.25, envMapIntensity: 1.3 }));
-    ring.position.y = 1.90; group.add(ring);
+    /* الغطا المعدني */
+    chromeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2a2320, metalness: 1, roughness: 0.25, envMapIntensity: 1.6,
+      clearcoat: 0.3, clearcoatRoughness: 0.3
+    });
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.240, 0.34, 64, 1, false), chromeMat);
+    cap.position.y = 1.865; group.add(cap);
+    const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.232, 0.012, 64), new THREE.MeshPhysicalMaterial({ color: 0xc8a96a, metalness: 1, roughness: 0.22, envMapIntensity: 1.5 }));
+    capTop.position.y = 2.036; group.add(capTop);
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.214, 0.214, 0.052, 64), new THREE.MeshPhysicalMaterial({ color: 0xc8a96a, metalness: 1, roughness: 0.2, envMapIntensity: 1.5 }));
+    ring.position.y = 1.672; group.add(ring);
 
-    /* ظل ناعم تحت القنينة */
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({
-      map: radialShadow(), transparent: true, opacity: 0.85, depthWrite: false, color: 0x000000
+    /* إنجرافينج ذهبي على وش القنينة */
+    labelMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), new THREE.MeshBasicMaterial({
+      map: engraveTex(), transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide
     }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.002; group.add(shadow);
+    labelMesh.position.set(0, 0.60, 0.528); labelMesh.renderOrder = 20; group.add(labelMesh);
 
-    const key = new THREE.DirectionalLight(0xffd9a8, 3.0); key.position.set(-3.2, 4.2, 2.4); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xa8c0ff, 2.6); rim.position.set(3.4, 2.2, -2.6); scene.add(rim);
-    const back = new THREE.DirectionalLight(0xffb46a, 2.0); back.position.set(0.6, 2.6, -4.2); scene.add(back);
-    scene.add(new THREE.AmbientLight(0x7a6448, 0.9));
-
-    group.position.y = -0.15;
-    group.rotation.y = 0.55;
-    group.position.x = 0;
-  } else {
-    /* نور: تورس كروم + كورة زجاج */
-    const chrome = new THREE.MeshPhysicalMaterial({ color: 0xdfe4e2, metalness: 1, roughness: 0.09, envMapIntensity: 2.2, clearcoat: 0.7 });
-    const torus = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.30, 32, 96), chrome);
-    torus.rotation.x = 1.05; group.add(torus);
-    const glassS = new THREE.Mesh(new THREE.SphereGeometry(0.52, 48, 32), new THREE.MeshPhysicalMaterial({
-      color: 0xe9f2ef, metalness: 0, roughness: 0.05, transmission: 1, thickness: 0.7, ior: 1.5,
-      clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2, transparent: true
-    }));
-    glassS.position.set(0, 0.06, 0); group.add(glassS);
-    const red = new THREE.Mesh(new THREE.SphereGeometry(0.21, 32, 24), new THREE.MeshStandardMaterial({ color: 0xd41f16, metalness: 0.15, roughness: 0.3, envMapIntensity: 1.2 }));
-    red.position.set(0, 0.06, 0); group.add(red);
+    /* أرضية لامعة + ظل ناعم */
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({
-      map: radialShadow(), transparent: true, opacity: 0.5, depthWrite: false, color: 0x9a8f80
+      map: radialShadow(), transparent: true, opacity: 0.9, depthWrite: false, color: 0x000000
     }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.25; scene.add(shadow);
-    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 4, 3); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdfe9e6, 1.0); fill.position.set(3.4, 1.6, -2.2); scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    group.rotation.x = 0.1;
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
+
+    /* انعكاس: نسخة مقلوبة من السايل والغطا على الأرضية */
+    const refl = new THREE.Group();
+    const juiceRefl = new THREE.Mesh(new THREE.LatheGeometry(jp, 40), new THREE.MeshBasicMaterial({ color: 0x6b3108, transparent: true, opacity: 0.22, depthWrite: false }));
+    const capRefl = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.240, 0.34, 32), new THREE.MeshBasicMaterial({ color: 0x1a1614, transparent: true, opacity: 0.18, depthWrite: false }));
+    capRefl.position.y = 1.865;
+    refl.add(juiceRefl); refl.add(capRefl);
+    refl.scale.y = -1; refl.position.y = -0.002; scene.add(refl);
+
+    const key = new THREE.DirectionalLight(0xffd9a8, 2.4); key.position.set(-3.2, 4.2, 2.4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xa8c0ff, 1.8); rim.position.set(3.4, 2.2, -2.6); scene.add(rim);
+    const back = new THREE.DirectionalLight(0xffb46a, 1.6); back.position.set(0.6, 2.6, -4.2); scene.add(back);
+    scene.add(new THREE.AmbientLight(0x6a5540, 0.35));
+
+    const innerLight = new THREE.PointLight(0xffa94a, 4.0, 2.2, 2); innerLight.position.set(0.1, 0.45, 0.25); scene.add(innerLight);
+
+    group.rotation.y = 0.42;
+  } else {
+    /* نور: مرآة فحص أسنان — كروم على خلفية كريمي */
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0xe4e9e7, metalness: 1, roughness: 0.13, envMapIntensity: 2.6, clearcoat: 0.5, clearcoatRoughness: 0.15 });
+    chromeMat = steel;
+    const mirrorFace = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.02, envMapIntensity: 3.4 });
+    const pivot = new THREE.Group();
+
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.040, 1.62, 32), steel);
+    handle.position.y = -0.16; pivot.add(handle);
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.30, 24), steel);
+    neck.position.set(0.075, 0.75, 0); neck.rotation.z = -0.58; pivot.add(neck);
+
+    const head = new THREE.Group();
+    head.position.set(0.155, 0.885, 0); head.rotation.z = -0.58;
+    const ringMat = new THREE.MeshPhysicalMaterial({ color: 0x9aa5a3, metalness: 1, roughness: 0.24, envMapIntensity: 2.0 });
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.285, 0.285, 0.05, 72), ringMat);
+    ring.rotation.x = Math.PI / 2; head.add(ring);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.268, 72), mirrorFace);
+    face.position.z = 0.028; head.add(face);
+    const backCap = new THREE.Mesh(new THREE.CircleGeometry(0.268, 72), ringMat);
+    backCap.position.z = -0.028; backCap.rotation.y = Math.PI; head.add(backCap);
+    pivot.add(head);
+    pivot.rotation.z = -0.30;
+    pivot.scale.setScalar(1.34);
+    group.add(pivot);
+
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({
+      map: radialShadow(), transparent: true, opacity: 0.32, depthWrite: false, color: 0x8a8074
+    }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.15; scene.add(shadow);
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 4, 3); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xdfe9e6, 1.2); fill.position.set(3.4, 1.6, -2.2); scene.add(fill);
+    const top = new THREE.DirectionalLight(0xffffff, 1.0); top.position.set(0, 5, 1.5); scene.add(top);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    group.rotation.x = 0.06;
+    group.position.y = 0.02;
   }
 
   /* ظل شعاعي مرسوم في كانفس صغير */
@@ -130,9 +200,29 @@ function boot() {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const g = c.getContext('2d');
     const grd = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-    grd.addColorStop(0, 'rgba(0,0,0,0.85)'); grd.addColorStop(0.45, 'rgba(0,0,0,0.35)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    grd.addColorStop(0, 'rgba(0,0,0,0.9)'); grd.addColorStop(0.4, 'rgba(0,0,0,0.38)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+
+  /* إنجرافينج: الاسم + خط رفيع + سنة */
+  function engraveTex() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 512);
+    g.fillStyle = 'rgba(245,219,158,1)';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 92px Georgia, serif';
+    g.fillText('عطّار', 256, 210);
+    g.strokeStyle = 'rgba(245,219,158,0.85)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(150, 272); g.lineTo(362, 272); g.stroke();
+    g.font = '400 40px Georgia, serif';
+    g.fillStyle = 'rgba(245,219,158,0.95)';
+    g.fillText('1947', 256, 322);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
   }
 
   let scroll = 0, scrollTarget = 0, visible = true, raf = 0, t0 = performance.now();
@@ -144,15 +234,15 @@ function boot() {
     camera.aspect = w / h;
     const narrow = w / h < 0.95;
     if (sceneName === 'attar') {
-      camera.position.z = narrow ? 6.7 : 6.0;
-      camera.position.y = narrow ? 1.45 : 1.35;
-      camera.lookAt(0, 1.05, 0);
-      group.position.x = narrow ? 0 : -1.25;
+      camera.position.z = narrow ? 7.4 : 5.9;
+      camera.position.y = narrow ? 1.35 : 1.35;
+      camera.lookAt(narrow ? 0 : 0, narrow ? 0.62 : 1.02, 0);
+      group.position.x = narrow ? 0 : -1.3;
     } else {
-      camera.position.z = narrow ? 6.4 : 5.3;
-      camera.position.y = 0.35;
-      camera.lookAt(0, 0.02, 0);
-      group.position.x = narrow ? 0 : -0.8;
+      camera.position.z = narrow ? 4.9 : 4.3;
+      camera.position.y = narrow ? 0.30 : 0.20;
+      camera.lookAt(0, narrow ? 0.10 : 0.06, 0);
+      group.position.x = 0;
     }
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
@@ -163,8 +253,13 @@ function boot() {
     const dt = Math.min((now - t0) / 1000, 0.05); t0 = now;
     scroll += (scrollTarget - scroll) * Math.min(dt * 6, 1);
     if (sceneName === 'attar') {
-      group.rotation.y = 0.55 + scroll * 0.0016 + (reduced ? 0 : now * 0.00006);
-      group.rotation.x = Math.sin(scroll * 0.0012) * 0.05;
+      group.rotation.y = 0.42 + scroll * 0.0016 + (reduced ? 0 : now * 0.00006);
+      group.rotation.x = Math.sin(scroll * 0.0012) * 0.04;
+      if (labelMesh) {
+        const ry = group.rotation.y;
+        labelMesh.position.set(-0.527 * Math.sin(ry), 0.60, 0.527 * Math.cos(ry));
+        labelMesh.rotation.y = -ry;
+      }
     } else {
       group.rotation.y = -0.3 + scroll * 0.0014 + (reduced ? 0 : now * 0.00005);
       group.rotation.z = Math.sin(scroll * 0.001) * 0.12;
@@ -186,9 +281,9 @@ function boot() {
   }
 
   resize();
+  window.__scene3d = { renderer, scene, camera, group };
   document.body.classList.add('has-3d');
   kick();
-  /* قياس بسيط للـfps لأول ٣ ثواني */
   let frames = 0, start = performance.now();
   (function count() {
     frames++;
